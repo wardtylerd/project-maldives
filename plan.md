@@ -13,6 +13,7 @@ Rules for editing:
 | key | value |
 |---|---|
 | start | 2026-11-19 |
+| restart | 2026-11-30 |
 | end | 2026-12-26 |
 | weigh_in | 2026-12-20 |
 | yacht | 2026-12-26 |
@@ -33,10 +34,11 @@ Rules for editing:
 | phase | from | to | sets | rir | summary |
 |---|---|---|---|---|---|
 | Re-entry | 2026-11-19 | 2026-11-22 | 2 | 2–3 | 2 sets per exercise at 2–3 RIR. Find your working weights. |
-| Thanksgiving week | 2026-11-23 | 2026-11-29 | low | 2 | Reduced volume: low end of the set counts at 2 RIR. On Thanksgiving, train in the morning or rest. |
-| Build | 2026-11-30 | 2026-12-06 | full |  | Full sets. 1–2 RIR on compounds, 0–1 on isolation. |
-| Peak | 2026-12-07 | 2026-12-13 | peak |  | +1 set on incline press and lateral raises if sleep is 7 h+ and loads are holding. |
-| Taper | 2026-12-14 | 2026-12-20 | taper | 2 | Sets cut by a third, same loads, 2 RIR. One lower session (Tue). No alcohol Dec 13–20. |
+| Thanksgiving week | 2026-11-23 | 2026-11-29 | low | 2 | Away for Thanksgiving. |
+| Restart | 2026-11-30 | 2026-12-02 | 2 | 2–3 | First sessions back after the break: 2 sets per exercise at 2–3 RIR. Start at your Nov 19 weights or a little lighter. |
+| Ramp-up | 2026-12-03 | 2026-12-06 | low | 2 | Listed sets at the low end of the reps, 2 RIR. First time on Pull + arms and Lower B: find your working weights. |
+| Build | 2026-12-07 | 2026-12-16 | full |  | Full sets. 1–2 RIR on compounds, 0–1 on isolation. Add a rep or a little weight each week. |
+| Taper | 2026-12-17 | 2026-12-20 | taper | 2 | Short taper: 2 sets at 2 RIR, same loads. No alcohol Dec 13–20. |
 | Refill | 2026-12-21 | 2026-12-22 | full | 2–3 | Carbs up to maintenance so you arrive full, not flat. Expect +1–3 lb of glycogen. |
 | Travel | 2026-12-23 | 2026-12-25 | full |  | Protein every 3–4 h, water, daylight, local bedtime. |
 | Yacht | 2026-12-26 | 2026-12-26 | full |  | Enjoy it. Protein at every meal. No beer. |
@@ -63,8 +65,9 @@ Values are sessions from Timer sessions. Add `(optional)` to make one optional. 
 |---|---|---|---|---|---|---|
 | 2026-11-19 | 2026-11-22 | - | - | - | easy10 | easy10 |
 | 2026-11-23 | 2026-11-29 | intro | easy10 | - | easy10 | easy10 |
-| 2026-11-30 | 2026-12-13 | intervals | easy15 | easy15 (optional) | intervals | easy15 |
-| 2026-12-14 | 2026-12-20 | easy10 | easy10 | - | easy10 | - |
+| 2026-11-30 | 2026-12-06 | intro | easy10 | - | easy10 | easy10 |
+| 2026-12-07 | 2026-12-16 | intervals | easy15 | easy15 (optional) | intervals | easy15 |
+| 2026-12-17 | 2026-12-20 | - | - | - | easy10 | - |
 | 2026-12-21 | 2026-12-22 | easy10 (optional) | easy10 (optional) | - | - | - |
 
 ## Gym timers
@@ -133,6 +136,7 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | date | session | time | day_type | lunch | dinner | dinner_note | rope | sets | rir | note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-26 | Push | 9:00 AM | thanksgiving |  | T |  |  |  |  | Thanksgiving. Push at 9:00 AM, or rest. Use dinner as your carb-refill rehearsal and note how you look Friday morning. |
+| 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
 | 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
 | 2026-12-18 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. |
@@ -214,12 +218,12 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Evening | Bed | melatonin | Melatonin 0.5–5 mg at local bedtime | travel arrival |  | 2–5 nights. More than 5 mg works no better. |  |
 | All day | Day | steps | Steps 9,000–11,000 | home arrival |  | Fills in from Today's numbers. |  |
 | All day | Day | water | Water 3–4 L | all |  | Mostly before 7 pm, plus 500–750 ml per training hour. |  |
-| All day | Day | alcohol | No alcohol: reset week | home until:2026-11-25 |  |  |  |
+| All day | Day | alcohol | No alcohol: reset week | home from:2026-11-30 until:2026-12-06 |  |  |  |
 | All day | Day | alcohol | No alcohol: final week before weigh-in | home from:2026-12-13 until:2026-12-20 |  |  |  |
 | All day | Day | alcohol | No alcohol: training night | lifting |  | Drinking after training cut muscle protein synthesis 24–37%. |  |
 | All day | Day | alcohol | Alcohol: one weekend night max, 2 clear spirits, never beer | home |  |  |  |
 | All day | Day | alcohol | No beer | yacht |  |  |  |
-| All day | Day | reset | Reset habits: no carbonation, gum or sugar alcohols; cooked veg | home until:2026-11-25 |  | Same sodium every day, not low. |  |
+| All day | Day | reset | Reset habits: no carbonation, gum or sugar alcohols; cooked veg | home from:2026-11-30 until:2026-12-06 |  | Same sodium every day, not low. |  |
 
 ## Supplements
 
@@ -788,14 +792,13 @@ When every set reaches the top of the rep range at the target RIR, add 2.5–5 l
 
 ## Milestones
 
-7-day average weight, assuming 195 lb on Nov 19. The app shifts these by the difference between your first weigh-in and `start_weight`.
+7-day average weight, assuming `start_weight` (195 lb) on the `restart` date (Nov 30). The app shifts these by the difference between your first weigh-in since the restart and `start_weight`. The first week includes 1–2 lb of water after the holiday; after that, 0.7–1.2% a week.
 
 | date | low | high | waist |
 |---|---|---|---|
-| 2026-11-29 | 190 | 192 | −0.5 to −1 in |
-| 2026-12-06 | 188 | 190 | −1 to −1.5 in |
-| 2026-12-13 | 186 | 188 | −1.5 to −2 in |
-| 2026-12-20 | 183 | 186 | −1.5 to −2.5 in |
+| 2026-12-06 | 190.5 | 192.5 | −0.25 to −0.75 in |
+| 2026-12-13 | 188.5 | 191 | −0.5 to −1.25 in |
+| 2026-12-20 | 186.5 | 190 | −1 to −1.75 in |
 
 ## Adjustment rules
 
