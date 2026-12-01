@@ -21,11 +21,15 @@ function weeklyRate(s, span = 7){
   return (now == null || then == null) ? null : (then - now) / then * 100 * (7 / span);
 }
 function startWeight(){ const w = weighIns(); return w.length ? w[0].w : (num(plan.settings.start_weight) || 195); }
-function milestoneShift(){ return startWeight() - (num(plan.settings.start_weight) || 195); }
+/** The date the plan (re)started: `restart` in Settings if set, else `start`. Flags, adherence and milestones count from here. */
+function restartDate(){ const r = plan.settings.restart; return (/^\d{4}-\d{2}-\d{2}$/.test(r||'') && r > plan.settings.start) ? r : plan.settings.start; }
+/** Weight the milestones hang off: first weigh-in on/after the restart, else the latest before it, else start_weight. */
+function anchorWeight(){ const w = weighIns(), r = restartDate(); const after = w.find(x => x.d >= r); if (after) return after.w; return w.length ? w[w.length-1].w : (num(plan.settings.start_weight) || 195); }
+function milestoneShift(){ return anchorWeight() - (num(plan.settings.start_weight) || 195); }
 /** Expected 7-day-average band for a date, interpolated between Part H milestones. */
 function band(s){
   const sh = milestoneShift(), sw = (num(plan.settings.start_weight) || 195);
-  const pts = [{ d: plan.settings.start, lo: sw, hi: sw }].concat(plan.milestones.map(m => ({ d: m.date, lo: +m.low, hi: +m.high })));
+  const pts = [{ d: restartDate(), lo: sw, hi: sw }].concat(plan.milestones.filter(m => m.date > restartDate()).map(m => ({ d: m.date, lo: +m.low, hi: +m.high })));
   if (s <= pts[0].d) return [pts[0].lo + sh, pts[0].hi + sh];
   for (let i = 1; i < pts.length; i++){
     if (s <= pts[i].d){ const a = pts[i-1], b = pts[i], t = diff(a.d, s) / diff(a.d, b.d); return [a.lo + (b.lo - a.lo) * t + sh, a.hi + (b.hi - a.hi) * t + sh]; }
@@ -38,7 +42,7 @@ function waistSeries(){ return Object.keys(LOG.days).sort().map(d => ({ d, v: lo
 function adherence(s, n){
   let hit = 0, days = 0;
   for (let i = 0; i < n; i++){
-    const d = add(s, -i); if (d < plan.settings.start) break;
+    const d = add(s, -i); if (d < restartDate()) break;
     const L = LOG.days[d]; if (!L || (!L.cal && !L.pro)) continue;
     days++; if (L.cal === 'hit' && L.pro === 'hit') hit++;
   }
@@ -77,7 +81,7 @@ const f1 = v => v == null ? '—' : v.toFixed(1), f2 = v => v == null ? '—' : 
    Returns { rule, verdict, why, checks[] } — checks lists every rule with yes/no and the numbers used. */
 function weeklyVerdict(s){
   const r7 = weeklyRate(s, 7), r7prev = weeklyRate(add(s, -7), 7), r14 = weeklyRate(s, 14);
-  const dayN = diff(plan.settings.start, s) + 1;
+  const dayN = diff(restartDate(), s) + 1;
   const adh14 = adherence(s, 14);
   const ws = waistSeries().filter(x => x.d <= s);
   const waistNow = ws.length ? ws[ws.length - 1] : null;
@@ -126,11 +130,11 @@ function flagsFor(s){
   if (sl.every(x => x.v != null && x.v < sleepT)) out.push({ lv: 'alert', t: 'Sleep under ' + sleepT + ' h for 3 nights', b: plan.rules.sleep ? plan.rules.sleep.action : '', why: 'Why: Part H sleep rule. Logged ' + sl.map(x => x.v + ' h').join(', ') + '.' });
   else if (sl.slice(1).every(x => x.v != null && x.v < sleepT)) out.push({ lv: 'warn', t: 'Sleep under ' + sleepT + ' h, 2 nights running', b: 'One more night triggers the sleep rule: ' + (plan.rules.sleep ? plan.rules.sleep.action.charAt(0).toLowerCase() + plan.rules.sleep.action.slice(1) : ''), why: 'Why: Part H, "' + (plan.rules.sleep ? plan.rules.sleep.when : '') + '". Logged ' + sl.slice(1).map(x => x.v + ' h').join(' and ') + '.' });
   // Rope missed 3 scheduled (non-optional) rope days running, looking back from yesterday.
-  const ropeDays = []; for (let d = add(s, -1); d >= plan.settings.start && ropeDays.length < 3; d = add(d, -1)){ const dp = dayPlan(d); if (dp.rope && !dp.rope.opt) ropeDays.push(d); }
+  const ropeDays = []; for (let d = add(s, -1); d >= restartDate() && ropeDays.length < 3; d = add(d, -1)){ const dp = dayPlan(d); if (dp.rope && !dp.rope.opt) ropeDays.push(d); }
   if (ropeDays.length === 3 && ropeDays.every(d => !(LOG.days[d] && LOG.days[d].checks && LOG.days[d].checks.rope)))
     out.push({ lv: 'warn', t: 'Rope missed 3 sessions running', b: 'Even easy rope counts. If calves or Achilles are sore, swap in a 15-min brisk walk and check that off instead.', why: 'Why: no rope check-off on ' + ropeDays.slice().reverse().map(short).join(', ') + '.' });
   // Protein missed 2+ of the last 7 days.
-  const pm = []; for (let i = 0; i < 7; i++){ const d = add(s, -i); if (d < plan.settings.start) break; if (LOG.days[d] && LOG.days[d].pro === 'miss') pm.push(d); }
+  const pm = []; for (let i = 0; i < 7; i++){ const d = add(s, -i); if (d < restartDate()) break; if (LOG.days[d] && LOG.days[d].pro === 'miss') pm.push(d); }
   if (pm.length >= 2) out.push({ lv: 'warn', t: 'Protein missed ' + pm.length + ' of the last 7 days', b: 'Protein is lever #2 for keeping muscle in the deficit. Front-load it: the breakfast shake alone is 80 g.', why: 'Why: "Missed" tapped on ' + pm.slice().reverse().map(short).join(', ') + '.' });
   // Hunger 8+ for 3 days.
   const hu = lastNDays(s, 3, 'hunger'), hT = thr('hunger', 8);
@@ -167,7 +171,7 @@ const stat = (v, l) => '<div class="stat"><b class="num">' + v + '</b><span>' + 
 function weightChart(){
   const W = 340, H = 190, pl = 34, pr = 12, pt = 10, pb = 24, x0 = plan.settings.start, x1 = plan.settings.weigh_in, span = Math.max(1, diff(x0, x1));
   const ws = weighIns().filter(x => x.d <= x1);
-  const bands = []; for (let d = x0; d <= x1; d = add(d, 1)) bands.push([d, ...band(d)]);
+  const bands = []; for (let d = restartDate(); d <= x1; d = add(d, 1)) bands.push([d, ...band(d)]);
   const vals = ws.map(x => x.w).concat(bands.map(b => b[1]), bands.map(b => b[2]));
   const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
   const X = d => pl + diff(x0, d) / span * (W - pl - pr), Y = v => pt + (hi - v) / (hi - lo) * (H - pt - pb);
@@ -225,5 +229,5 @@ function milestonesTable(){
   return '<div class="card"><h3>Milestones</h3><div class="tw mt"><table><thead><tr><th>Date</th><th>7-day avg target</th><th>Actual</th><th>Waist</th></tr></thead><tbody>' +
     plan.milestones.map(m => { const ac = m.date <= todayStr() ? avg7(m.date) : null; const ok = ac != null && ac <= +m.high + sh;
       return '<tr><td>' + short(m.date) + '</td><td class="num">' + Math.round(+m.low + sh) + '–' + Math.round(+m.high + sh) + ' lb</td><td class="num" style="color:' + (ac == null ? 'inherit' : ok ? 'var(--good)' : 'var(--warn)') + '">' + (ac == null ? '—' : f1(ac)) + '</td><td>' + esc(m.waist) + '</td></tr>'; }).join('') +
-    '</tbody></table></div>' + (sh ? '<p class="small muted">Shifted ' + (sh > 0 ? '+' : '') + sh.toFixed(1) + ' lb to match your first weigh-in.</p>' : '') + '</div>';
+    '</tbody></table></div>' + (sh ? '<p class="small muted">Shifted ' + (sh > 0 ? '+' : '') + sh.toFixed(1) + ' lb to match ' + (function(){ const w = weighIns().find(x => x.d >= restartDate()); if (w) return 'your ' + short(w.d) + ' weigh-in'; const l = weighIns().pop(); return l ? 'your last weigh-in (' + short(l.d) + '). Your next weigh-in resets it' : 'your first weigh-in'; })() + '.</p>' : '') + '</div>';
 }
