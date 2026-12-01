@@ -86,6 +86,7 @@ function buildPlan(md){
   plan.tricks = {}; T('chef tricks', true).forEach(r=>plan.tricks[r.n]=r.trick);
   plan.prepSessions = T('prep sessions', true);
   plan.prepSteps = T('prep steps', true);
+  plan.prepChanges = T('prep changes', true);
   plan.storeUnits = T('store units', true);
   plan.pantryStaples = T('pantry staples', true).map(r=>r.item);
   plan.dailyGroceries = T('daily groceries', true);
@@ -159,8 +160,10 @@ const cooksTonight = m => !!(m && none(m.cook) && m.cook!=='prep');
 function vars(d){
   const start = sessionStart(d), st = parseTime(start), wm = d.gym.before ? timerMinutes(d.gym.before) : 0;
   const prepToday = typeof prepFor==='function' ? prepFor(d.s) : null;
-  const prepTomorrow = typeof prepFor==='function' ? prepFor(add(d.s,1)) : null;
-  const brineOz = prepTomorrow ? prepTomorrow.chickenOz : 0, brineTsp = prepTomorrow ? prepTomorrow.brineTsp : 0;
+  const bp = typeof brineFor==='function' ? brineFor(d.s) : null;
+  const brineOz = bp ? bp.chickenOz : 0, brineTsp = bp ? bp.brineTsp : 0;
+  const thaw = typeof thawFor==='function' ? thawFor(d.s) : [], dv = typeof delivery==='function' ? delivery(weekStart(d.s)) : null;
+  const tmr = DAYFULL[parse(add(d.s,1)).getDay()]+"'s ";
   return {
     rope_name: d.rope ? d.rope.name : '', rope_minutes: d.rope ? d.rope.minutes : '',
     warmup_name: d.gym.before ? timerName(d.gym.before) : '', warmup_minutes: wm, warmup_time: start,
@@ -171,7 +174,9 @@ function vars(d){
     calories: d.dt.calories||'', protein: d.dt.protein||'',
     prep_time: prepToday ? prepToday.time : '', prep_minutes: prepToday ? prepToday.minutes : '', prep_covers: prepToday ? prepToday.coversLabel : '',
     brine_amt: typeof ozStr==='function' ? ozStr(brineOz) : Math.round(brineOz)+' oz', brine_salt: typeof volStr==='function' ? volStr(brineTsp) : '', brine_salt_dc: typeof volStr==='function' ? volStr(brineTsp*5/3) : '',
-    next_week: short(add(d.s,1))+'–'+short(add(d.s,7))
+    next_week: short(add(d.s,1))+'–'+short(add(d.s,7)),
+    thaw_list: thaw.map(x=>ozStr(x.oz)+' '+x.name+' for '+(x.what.startsWith(tmr) ? "tomorrow's "+x.what.slice(tmr.length) : x.what)).join(' · '),
+    delivery_time: dv && dv.time ? dv.time : '9:00 AM'
   };
 }
 const fill = (t,v) => String(t||'').replace(/\{(\w+)\}/g,(m,k)=> v[k]!==undefined ? v[k] : m);
@@ -189,7 +194,10 @@ function matchWhen(w, d){
     else if (t==='dinner'){ if(!d.dinner) return false; }
     else if (t==='snack'){ if(!d.snack) return false; }
     else if (t==='prep'){ const p = typeof prepFor==='function' && prepFor(d.s); if(!p || !p.containers.length) return false; }
-    else if (t==='brine'){ const p = typeof prepFor==='function' && prepFor(add(d.s,1)); if(!p || !p.chickenOz) return false; }
+    else if (t==='brine'){ const p = typeof brineFor==='function' && brineFor(d.s); if(!p || p.date===d.s) return false; }
+    else if (t==='brinetoday'){ const p = typeof brineFor==='function' && brineFor(d.s); if(!p || p.date!==d.s) return false; }
+    else if (t==='thaw'){ if (typeof thawFor!=='function' || !thawFor(d.s).length) return false; }
+    else if (t==='delivery'){ if (typeof delivery!=='function' || delivery(weekStart(d.s)).date!==d.s || !weekHasMeals(weekStart(d.s))) return false; }
     else if (t==='shop'){ if (typeof weekHasMeals!=='function' || !weekHasMeals(add(d.s,1))) return false; }
     else if (DOWK.includes(t)){ if(t!==d.dk) return false; }
     else if (t.startsWith('from:')){ if(d.s < t.slice(5)) return false; }
