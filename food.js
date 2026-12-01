@@ -127,12 +127,25 @@ function sauceCardHTML(sc, x, sub){
 }
 
 /* ---------- prep sessions ---------- */
+const dowOf = name => DOWN.findIndex(x=>x.toLowerCase()===String(name||'').slice(0,3).toLowerCase());
+/** Rows from "Prep changes" for the week that starts on `sun` (they replace that week's sessions). */
+function weekChanges(sun){ return (plan.prepChanges||[]).filter(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.week||'') && weekStart(r.week)===sun); }
+/** Date and time the week's groceries arrive. Default: `grocery_day` (Sun) of that week at `grocery_time`. */
+function delivery(sun){
+  const c = weekChanges(sun).find(r=>/^\d{4}-\d{2}-\d{2}$/.test(r.delivery||''));
+  if (c) return { date:c.delivery, time:c.delivery_time || plan.settings.grocery_time || '' };
+  const k = dowOf(plan.settings.grocery_day || 'Sun');
+  return { date:add(sun, k<0?0:k), time:plan.settings.grocery_time || '' };
+}
 function prepSessionsOfWeek(sun){
-  return plan.prepSessions.map(p=>{
+  const ch = weekChanges(sun);
+  return (ch.length ? ch.filter(r=>none(r.day)) : plan.prepSessions).map(p=>{
     const dow = DOWN.findIndex(x=>x.toLowerCase()===String(p.day).slice(0,3).toLowerCase()); if (dow<0) return null;
     const date = add(sun, dow);
     const covers = String(p.covers||'').split(/[\s,]+/).filter(Boolean).map(x=>DOWN.findIndex(y=>y.toLowerCase()===x.slice(0,3).toLowerCase())).filter(i=>i>=0).map(i=>add(sun,i));
-    return { day:p.day, date, covers, minutes:+p.minutes||0, time:p.time||'', brine:p.brine||'' };
+    let brineDate = '', bk = dowOf(p.brine);
+    if (bk >= 0){ brineDate = date; for (let i=0;i<7 && parse(brineDate).getDay()!==bk;i++) brineDate = add(brineDate,-1); }
+    return { day:p.day, date, covers, minutes:+p.minutes||0, time:p.time||'', brine:p.brine||'', brineDate };
   }).filter(Boolean).sort((a,b)=>a.date<b.date?-1:1);
 }
 /** Sauce batches per prep session, counted in servings. Leftovers carry forward while they keep; half batches allowed. */
@@ -166,10 +179,45 @@ function prepFor(s){
     const sauces = weekSauces(sun)[s] || [];
     if (!rows.length && !sauces.some(b=>b.batches)) return null;
     const dayName = d => DOWN[parse(d).getDay()];
-    return { date:s, day:ps.day, covers:ps.covers, minutes:ps.minutes, time:ps.time, brineDay:ps.brine, sv, rows, containers, tonight, chickenOz, brineTsp, sauces,
+    return { date:s, day:ps.day, covers:ps.covers, minutes:ps.minutes, time:ps.time, brineDay:ps.brine, brineDate:ps.brineDate, sv, rows, containers, tonight, chickenOz, brineTsp, sauces,
       coversLabel: dayName(ps.covers[0])+'–'+dayName(ps.covers[ps.covers.length-1]) };
   });
 }
+/** The prep whose chicken gets dry-brined on date s (the same day or the day before the prep), or null. */
+function brineFor(s){ return [prepFor(s), prepFor(add(s,1))].find(p=>p && p.chickenOz && p.brineDate===s) || null; }
+
+/* ---------- freezer ---------- */
+/** Raw protein bought at the week's delivery: what stays in the fridge, what gets frozen and when to thaw it.
+   Uses `fridge_days` in Store units (how long it keeps raw in the fridge; 0 = keep frozen). */
+function freezerPlan(sun){
+  return cached('fz'+sun, ()=>{
+    const del = delivery(sun).date, out = [];
+    const push = (buy, oz, use, ready, what) => {
+      if (use < del) return;
+      const st = storeFor(buy, 'oz'); if (!st || st.r.fridge_days===undefined || st.r.fridge_days==='') return;
+      const freeze = diff(del, use) > +st.r.fridge_days;
+      out.push({ name:st.r.buy_as || buy, oz, use, ready, what, freeze, thaw: freeze ? add(ready,-1) : '' });
+    };
+    prepSessionsOfWeek(sun).forEach(ps=>{ const p = prepFor(ps.date); if (!p) return;
+      const m = {}; p.rows.filter(r=>/meat/i.test(r.section||'') && WT[r.unit]).forEach(r=>{ m[r.buy] = (m[r.buy]||0) + toBase(+r.qty||0, r.unit); });
+      Object.entries(m).forEach(([buy,oz])=>push(buy, oz, p.date, p.brineDate && p.brineDate < p.date ? p.brineDate : p.date, DAYFULL[parse(p.date).getDay()]+'\'s prep'));
+    });
+    servings(weekDates(sun)).filter(sv=>cooksTonight(sv.meal)).forEach(sv=>scaledRows(sv.meal, sv.half).filter(r=>/meat/i.test(r.section||'') && WT[r.unit]).forEach(r=>push(r.buy, toBase(+r.qty||0, r.unit), sv.s, sv.s, DAYFULL[parse(sv.s).getDay()]+'\'s '+sv.slot)));
+    return out.sort((a,b)=>a.use<b.use?-1:1);
+  });
+}
+function thawFor(s){ const out = []; [weekStart(s), weekStart(add(s,1))].filter((v,i,a)=>a.indexOf(v)===i).forEach(sun=>freezerPlan(sun).forEach(x=>{ if (x.freeze && x.thaw===s) out.push(x); })); return out; }
+const fzLine = x => ozStr(x.oz)+' '+x.name+' for '+x.what;
+function storageHTML(sun){
+  const f = freezerPlan(sun); if (!f.length) return '';
+  const fr = f.filter(x=>!x.freeze), fz = f.filter(x=>x.freeze);
+  let h = '<div class="box mt"><b>When it arrives</b>';
+  if (fr.length) h += '<div><b>Fridge:</b> '+esc(fr.map(fzLine).join(' · '))+'</div>';
+  if (fz.length) h += '<div><b>Freezer:</b> '+esc(fz.map(x=>fzLine(x)+', move it to the fridge '+DAYFULL[parse(x.thaw).getDay()]+' night').join(' · '))+'</div>';
+  h += '<div class="small muted">Raw chicken, fish and ground beef keep 1–2 days in the fridge, steak 3–5. The app reminds you to move things to the fridge the night before.</div>';
+  return h+'</div>';
+}
+
 /** "A+G/Chicken/chicken breast" → matching prep rows (not the brine). */
 function selRows(p, spec){
   const [ms, part, item] = String(spec).split('/').map(x=>(x||'').trim());
@@ -228,8 +276,9 @@ function groceries(sun){
   return cached('g'+sun, ()=>{
     const dates = weekDates(sun), lines = [];
     const push = (buy, qty, unit, section) => { if (!none(buy) || /staple|sauce/i.test(section||'') || !hasQty(qty)) return; lines.push({ buy, qty:+qty, unit, section }); };
-    servings(dates).forEach(sv=>scaledRows(sv.meal, sv.half).forEach(r=>push(r.buy, r.qty, r.unit, r.section)));
-    dates.filter(inPlan).forEach(s=>{
+    const del = delivery(sun).date;
+    servings(dates).filter(sv=>sv.s >= del).forEach(sv=>scaledRows(sv.meal, sv.half).forEach(r=>push(r.buy, r.qty, r.unit, r.section)));
+    dates.filter(inPlan).filter(s=>s >= del).forEach(s=>{
       const d = dayPlan(s);
       plan.dailyGroceries.forEach(g=>{ if (matchWhen(g.when, d)) push(g.item, g.qty, g.unit, g.section); });
       if (d.type==='refill') plan.refillExtras.forEach(x=>push(x.item, x.qty, x.unit, x.section));
@@ -259,10 +308,11 @@ function groceries(sun){
   });
 }
 function groceryText(g){
-  let t = 'Groceries, week of '+weekLabel(g.sun)+'\n';
-  g.groups.filter(x=>x.section!=='Pantry').forEach(x=>{ t += '\n'+x.section+'\n'+x.items.map(i=>'- '+i.name+': '+i.label).join('\n')+'\n'; });
+  const dv = delivery(g.sun);
+  let t = 'Build an Instacart cart for delivery '+pretty(dv.date)+(dv.time ? ', around '+dv.time : ', in the morning')+'. Exact amounts; for small amounts buy the smallest pack. No flavored or full-fat swaps for anything 0% or plain. Frozen is preferred for salmon and shrimp.\n';
+  g.groups.filter(x=>x.section!=='Pantry').forEach(x=>{ t += '\n'+x.section.toUpperCase()+'\n'+x.items.map(i=>'- '+i.name+': '+i.label+(i.note && /pack|bag|tub|pouch|bunch|fillet|frozen/i.test(i.note) ? ' ('+i.note.replace(/\.$/,'')+')' : '')).join('\n')+'\n'; });
   const p = g.groups.find(x=>x.section==='Pantry');
-  t += '\nPantry (check stock)\n'+(p ? p.items.map(i=>'- '+i.name+': '+i.label).join('\n')+'\n' : '')+g.staples.map(s=>'- '+s).join('\n')+'\n';
+  t += '\nPANTRY: ask me which of these I\'m out of before adding them\n'+(p ? p.items.map(i=>'- '+i.name+(VOL[i.unit] ? '' : ': '+i.label)).join('\n')+'\n' : '')+g.staples.map(s=>'- '+s).join('\n')+'\n';
   if (g.packing.length) t += '\nPack for travel\n'+g.packing.map(i=>'- '+i.item).join('\n')+'\n';
   return t;
 }
@@ -421,7 +471,10 @@ function renderPrep(sun){
   const helped = p.tonight.filter(x=>p.rows.some(r=>r.sv===x) || p.sauces.some(b=>b.uses.some(u=>u.s===x.s && u.slot===x.slot)));
   if (helped.length) h += '<p class="small muted">Also gets things ready for '+helped.map(x=>esc(slotLabel(x))+' ('+esc(x.meal.id)+')').join(', ')+', which you cook fresh.</p>';
   // Night before
-  if (p.chickenOz) h += '<div class="night"><b>'+esc(p.brineDay ? DAYFULL[DOWN.findIndex(x=>x.toLowerCase()===String(p.brineDay).slice(0,3).toLowerCase())]||p.brineDay : 'The night before')+' night: dry-brine the chicken</b><p>'+esc(ozStr(p.chickenOz))+' chicken breast + <b>'+esc(volStr(p.brineTsp))+' Morton kosher salt</b> ('+esc(volStr(p.brineTsp*5/3))+' if it\'s Diamond Crystal). Pat the chicken dry, sprinkle the salt on every side, and leave it uncovered on a plate in the fridge overnight. It seasons the meat all the way through and keeps it juicy.</p></div>';
+  if (p.chickenOz){
+    const same = p.brineDate===p.date, when = same ? DAYFULL[parse(p.date).getDay()]+' morning, as soon as the groceries arrive' : p.brineDate ? DAYFULL[parse(p.brineDate).getDay()]+' night' : 'The night before';
+    h += '<div class="night"><b>'+esc(when)+': dry-brine the chicken</b><p>'+esc(ozStr(p.chickenOz))+' chicken breast + <b>'+esc(volStr(p.brineTsp))+' Morton kosher salt</b> ('+esc(volStr(p.brineTsp*5/3))+' if it\'s Diamond Crystal). Pat the chicken dry, sprinkle the salt on every side, and leave it uncovered on a plate in the fridge '+(same ? 'until you cook. Even 2 hours helps; 4 or more is better.' : 'overnight. It seasons the meat all the way through and keeps it juicy.')+'</p></div>';
+  }
   // Gear
   const cold = p.containers.filter(x=>scaledRows(x.meal,x.half).some(r=>prepKind(r)==='cold')).length, jars = p.sauces.filter(b=>b.batches).length;
   h += '<h4>Gear</h4><p class="small">Air fryer · instant-read thermometer · rice cooker or a pot with a lid · '+p.containers.length+' meal containers'+(cold?' · '+cold+' small side containers':'')+(jars?' · '+jars+' jars for sauces':'')+'</p>';
@@ -465,7 +518,9 @@ function renderPrep(sun){
 function renderGroceries(sun){
   const g = groceries(sun), checks = groceryChecks(sun);
   let h = '<div class="card mt"><div class="rch"><h3>Groceries</h3><button class="btn ghost sm" data-act="gshare">Share / Copy</button></div>';
-  h += '<p class="small muted">Everything for '+weekLabel(sun)+': both meal preps, the dinners you cook fresh, breakfasts and snacks. Shop Saturday '+short(add(sun,-1))+'. Ticks reset each week.</p>';
+  const dv = delivery(sun);
+  h += '<p class="small muted">Delivery '+pretty(dv.date)+(dv.time?' around '+esc(dv.time):'')+'. Covers everything from then through Saturday: meal prep, the dinners you cook fresh, breakfasts and snacks. <b>Share / Copy</b> gives a list ready to paste into Muse. Ticks reset each week.</p>';
+  h += storageHTML(sun);
   if (g.empty) h += '<p class="muted">No home meals this week.</p>';
   const item = (i, sec) => { const k = (sec+'|'+i.key).replace(/"/g,''); return '<label class="gi'+(checks[k]?' got':'')+'"><input type="checkbox" data-groc="'+esc(k)+'" data-week="'+sun+'" '+(checks[k]?'checked':'')+'><span class="gn">'+esc(i.name)+(i.note?'<small>'+esc(i.note)+'</small>':'')+'</span><span class="gq num">'+esc(i.label||'')+'</span></label>'; };
   g.groups.filter(x=>x.section!=='Pantry').forEach(x=>{ h += '<h4>'+esc(x.section)+'</h4><div class="glist">'+x.items.map(i=>item(i,x.section)).join('')+'</div>'; });

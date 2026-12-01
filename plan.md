@@ -14,6 +14,8 @@ Rules for editing:
 |---|---|
 | start | 2026-11-19 |
 | restart | 2026-11-30 |
+| grocery_day | Sun |
+| grocery_time | 8:30 AM |
 | end | 2026-12-26 |
 | weigh_in | 2026-12-20 |
 | yacht | 2026-12-26 |
@@ -136,6 +138,8 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | date | session | time | day_type | lunch | dinner | dinner_note | rope | sets | rir | note |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-26 | Push | 9:00 AM | thanksgiving |  | T |  |  |  |  | Thanksgiving. Push at 9:00 AM, or rest. Use dinner as your carb-refill rehearsal and note how you look Friday morning. |
+| 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
+| 2026-12-01 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning. Meal prep tonight at 7:00 PM. |
 | 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
 | 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
@@ -181,7 +185,7 @@ Non-lifting sessions. Lifting sessions live under Workouts.
 Items show in this order. `part` groups them on screen (`auto` picks Morning, Day or Evening from the time; a Training item before noon moves to Morning). `when` decides which days an item shows (all words must match; day kinds and day types are "any of"):
 - day kinds: `home` (Nov 19 – Dec 22), `travel`, `arrival`, `yacht`, or `all`
 - day types: `lifting`, `zone2`, `refill`, `thanksgiving`, `weighin`
-- `rope`, `gym` (workout with a warm-up timer), `finisher`, `lunch`, `dinner`, `snack`, `prep` (meal-prep day), `brine` (prep tomorrow), `shop` (groceries for next week), `mon`…`sun`, `from:YYYY-MM-DD`, `until:YYYY-MM-DD`
+- `rope`, `gym` (workout with a warm-up timer), `finisher`, `lunch`, `dinner`, `snack`, `prep` (meal-prep day), `brine` (salt the chicken tonight for tomorrow's prep), `brinetoday` (salt it this morning for today's prep), `thaw` (something to move from freezer to fridge tonight), `delivery` (groceries arrive today), `shop` (groceries for next week), `mon`…`sun`, `from:YYYY-MM-DD`, `until:YYYY-MM-DD`
 
 If two rows share an `id`, the first one that matches wins. `detail` can be `meal:breakfast`, `meal:lunch`, `meal:dinner`, `supps:<when>`, `timer:rope`, `timer:before`, `timer:after`, `session`, `nicotine`, `link:groceries` or `link:prep`. Placeholders in `{braces}` fill in from today's plan.
 
@@ -193,7 +197,8 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Morning | 7:15 AM | breakfast | Breakfast shake + AM supplements | home | meal:breakfast supps:breakfast |  |  |
 | Morning | 7:20 AM | numbers | Morning numbers: weight, sleep, hunger, bloating | home |  | Weigh after the bathroom, before food. Fills in from Today's numbers. |  |
 | Morning | AM | review | Sunday review: waist, photos, top sets, backup | home sun |  | Waist at the navel, relaxed after a normal breath out. Photos front, side, back, same light. Then tap Back up. |  |
-| Morning | 9:00 AM | groceries | Grocery shop | home sat shop | link:groceries | List for the week of {next_week}. |  |
+| Morning | {delivery_time} | putaway | Groceries arrive: fridge and freezer | home delivery | link:groceries | Groceries shows what goes in the freezer. |  |
+| Morning | {delivery_time} | brine | Salt {brine_amt} chicken for today's prep | home brinetoday |  | Pat it dry, sprinkle {brine_salt} Morton kosher salt ({brine_salt_dc} if it's Diamond Crystal) on every side, and leave it uncovered on a plate in the fridge until you cook. |  |
 | Morning | AM | socks | Compression socks on for the whole flight | travel |  | Below-knee, graduated. |  |
 | Morning | Board | watch | Set your watch to Maldives time (+13 h) | travel |  | Sleep on the Maldives night from here. |  |
 | Morning | 8:00 AM | daylight | Morning daylight walk | arrival |  | Morning light shifts your body clock. |  |
@@ -211,6 +216,8 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Evening | 7:00 PM | dinner | Dinner: {dinner} + romaine salad, then 10-min walk | home dinner | meal:dinner |  |  |
 | Evening | 7:00 PM | psyllium | Psyllium 5 g with dinner | home from:2026-11-22 | supps:dinner |  |  |
 | Evening | 7:15 PM | nicotine | Nicotine rule | home | nicotine |  |  |
+| Evening | 7:30 PM | groceries | Check tomorrow's grocery order in Muse | home sat shop | link:groceries | Week of {next_week}. Groceries → Share / Copy gives the list ready to paste. |  |
+| Evening | 8:00 PM | thaw | Freezer to fridge: {thaw_list} | home thaw |  | On a plate on the bottom shelf. It thaws overnight. |  |
 | Evening | 8:00 PM | brine | Dry-brine {brine_amt} chicken for tomorrow's prep | home brine |  | Pat it dry, sprinkle {brine_salt} Morton kosher salt ({brine_salt_dc} if it's Diamond Crystal) on every side, and leave it uncovered on a plate in the fridge. |  |
 | Evening | 9:00 PM | screens | Screens down, lights dimmed | home |  | Dinner finished 2.5–3 h before bed. |  |
 | Evening | 9:30 PM | isopure | Isopure + evening supplements | home | supps:bed |  |  |
@@ -265,6 +272,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | E | Garlic-ginger shrimp stir-fry | 550 | 58 | 58 | 8 | Stir-fry sauce (in the recipe) | 15 min | 8 | Shrimp, snap peas, bok choy and mushrooms over jasmine rice. |
 | F | Lean beef Bolognese | 550 | 47 | 60 | 13 | - | 25 min | 7 | Deeply browned lean beef and mushrooms in marinara over pasta. |
 | G | Greek chicken plate | 525 | 59 | 44 | 11 | Tzatziki | prep | 2 | Lemon-herb chicken, Greek salad, tzatziki, feta and warm pita. |
+| out | Eat out |  | 50 |  |  | - | - |  | Grilled chicken or fish with rice or vegetables. Aim for about 50 g protein and log it in MacroFactor. |
 | T | Thanksgiving plate |  | 60 |  |  | - | - |  | Half the plate turkey breast (8–10 oz), your two favorite sides, one dessert portion. Walk 20–30 min after. |
 
 ## Ingredients
@@ -570,12 +578,20 @@ One batch of each sauce, in the same columns as Ingredients. `buy` and `section`
 
 ## Prep sessions
 
-Cooked chicken keeps 3–4 days, so prep happens twice. `brine` is the evening before, when the chicken gets dry-brined.
+Cooked chicken keeps 3–4 days, so prep happens twice. `brine` is the day the chicken gets dry-brined: the same day (salt it as soon as the groceries arrive) or the evening before. Groceries arrive Sunday morning (`grocery_day` and `grocery_time` in Settings); Wednesday's chicken goes in the freezer until Monday night.
 
 | day | covers | minutes | time | brine |
 |---|---|---|---|---|
-| Sun | Sun Mon Tue Wed | 90 | 11:00 AM | Sat |
+| Sun | Sun Mon Tue Wed | 90 | 12:00 PM | Sun |
 | Wed | Thu Fri Sat | 45 | 8:00 PM | Tue |
+
+## Prep changes
+
+One-off weeks. Rows here replace that week's Prep sessions. `week` is any date in the week; `day` `-` means no prep that week. `delivery` moves that week's groceries.
+
+| week | day | covers | minutes | time | brine | delivery | delivery_time |
+|---|---|---|---|---|---|---|---|
+| 2026-11-29 | Tue | Wed Thu Fri Sat | 75 | 7:00 PM | Tue | 2026-12-01 | 9:00 AM |
 
 ## Prep steps
 
@@ -586,7 +602,7 @@ In `step`: `**bold**` works; ` ¶ ` starts a new line. `{list:A+G/Chicken}` show
 | needs | step |
 |---|---|
 | A+B/Rice | **Start the rice first; it takes the longest.** You need {amt:A+B/Rice/cooked brown rice} cooked, which is {dry:A+B/Rice/cooked brown rice} dry brown rice. ¶ Rice cooker: rinse it, add water to the brown-rice line, use the brown-rice setting. ¶ Stovetop: rinse it, add {water:A+B/Rice/cooked brown rice} water and ¼ tsp salt, bring to a boil, cover, turn to the lowest heat for 45 min, then leave it off the heat 10 min with the lid on. ¶ Shortcut: {pouches:A+B/Rice/cooked brown rice} of brown rice (2 cups each), 90 s each. |
-| A+B+G/Chicken | **Heat the air fryer to 400°F** and take last night's brined chicken out of the fridge. Any breast thicker than 1 inch: slice it in half horizontally so every piece is ¾–1 inch thick and cooks evenly. |
+| A+B+G/Chicken | **Heat the air fryer to 400°F** and take the brined chicken out of the fridge. Any breast thicker than 1 inch: slice it in half horizontally so every piece is ¾–1 inch thick and cooks evenly. |
 | A+G/Chicken | **Lemon-herb chicken ({n:A+G}):** mix the spices in a small bowl. Mist the chicken with oil spray and coat every side. {list:A+G/Chicken} |
 | B/Chicken | **Cumin-lime chicken ({n:B}):** toast the cumin in a dry pan over medium heat for 30–60 s, until it smells nutty. Mix it with the other spices and coat the chicken. {list:B/Chicken} |
 | A+B+G/Chicken | **Air-fry the chicken** at 400°F in a single layer with space around each piece, in batches if needed (both flavors can share the basket): 10 min, flip, then 6–10 min more until the thickest part reads 165°F. Let it rest on a board while you do the rest. |
@@ -603,47 +619,47 @@ In `step`: `**bold**` works; ` ¶ ` starts a new line. `{list:A+G/Chicken}` show
 
 ## Store units
 
-How recipe amounts become grocery amounts. `ingredient` and `unit` match the `buy` name and unit in Ingredients, Sauce ingredients, Daily groceries and Refill extras. `factor` converts to `store_unit`; `round` rounds up to that step.
+How recipe amounts become grocery amounts. `fridge_days` is how long raw meat or fish keeps in the fridge after delivery; anything used later goes in the freezer and the app reminds you to thaw it (0 = buy frozen, thaw the night before). `ingredient` and `unit` match the `buy` name and unit in Ingredients, Sauce ingredients, Daily groceries and Refill extras. `factor` converts to `store_unit`; `round` rounds up to that step.
 
-| ingredient | unit | buy_as | factor | store_unit | round | note |
-|---|---|---|---|---|---|---|
-| chicken breast | oz | chicken breast, boneless skinless | 0.0625 | lb | 0.25 |  |
-| wild salmon | oz | wild salmon fillets | 0.0625 | lb | 0.25 | 6-oz fillets |
-| top sirloin | oz | top sirloin steak | 0.0625 | lb | 0.25 |  |
-| shrimp | oz | raw shrimp, peeled and deveined | 0.0625 | lb | 0.25 | Frozen is fine. Thaw overnight in the fridge. |
-| 95% lean ground beef | oz | 95% lean ground beef | 0.0625 | lb | 1 | 1-lb packs |
-| brown rice, cooked | cup | brown rice (dry) | 0.334 | cup | 0.25 | 1 cup dry makes about 3 cups cooked. Or microwave pouches, about 2 cups each. |
-| jasmine rice, cooked | cup | jasmine rice microwave pouches | 0.5 | pouch | 1 | About 2 cups each |
-| broccoli | cup | broccoli crowns | 0.2 | lb | 0.25 | 1 lb is about 5 cups of florets |
-| Yukon Gold potatoes | oz | Yukon Gold potatoes | 0.0625 | lb | 0.25 |  |
-| asparagus | oz | asparagus | 0.0625 | bunch | 1 | About 1 lb per bunch |
-| snap peas | cup | snap peas | 3.5 | oz | 8 | 8-oz bags |
-| mushrooms | cup | cremini mushrooms | 2.5 | oz | 8 | 8-oz packs |
-| cabbage | cup | green cabbage | 0.0833 | head | 0.5 | Or a 14-oz bag of coleslaw mix |
-| romaine | cup | romaine hearts | 0.25 | each | 1 | About 4 cups chopped per heart |
-| English cucumber | cup | English cucumber | 0.333 | each | 1 |  |
-| cherry tomatoes | cup | cherry tomatoes | 0.5 | pint | 1 |  |
-| red onion | tbsp | red onions | 0.0625 | each | 1 |  |
-| red onion | each | red onions | 1 | each | 1 |  |
-| lemon | each | lemons | 1 | each | 1 |  |
-| lemon juice | tbsp | lemons | 0.333 | each | 1 |  |
-| lemon zest | tsp | lemons | 0.333 | each | 1 |  |
-| lime | each | limes | 1 | each | 1 |  |
-| lime juice | tbsp | limes | 0.5 | each | 1 |  |
-| lime zest | tsp | limes | 0.5 | each | 1 |  |
-| cilantro | tbsp | cilantro | 0.0625 | bunch | 1 |  |
-| parsley | cup | flat-leaf parsley | 1 | bunch | 1 |  |
-| dill | tbsp | fresh dill | 0.25 | pack | 1 | Small clamshell |
-| basil | each | fresh basil | 0.05 | pack | 1 | Small clamshell |
-| scallions | each | scallions | 0.15 | bunch | 1 |  |
-| ginger | tsp | fresh ginger | 0.1 | piece | 1 | A 3-inch piece |
-| avocado | each | avocados | 1 | each | 1 |  |
-| black beans | cup | black beans (15-oz can) | 0.667 | can | 1 |  |
-| Greek yogurt | cup | 0% plain Greek yogurt | 1 | cup | 0.5 | A 32-oz tub is about 3½ cups |
-| cotija | tbsp | cotija | 0.25 | oz | 1 |  |
-| feta | tbsp | feta | 0.25 | oz | 1 |  |
-| parmesan | tbsp | parmesan | 0.2 | oz | 1 |  |
-| dry pasta | oz | short pasta | 1 | oz | 1 | A 1-lb box lasts 8 dinners |
+| ingredient | unit | buy_as | factor | store_unit | round | note | fridge_days |
+|---|---|---|---|---|---|---|---|
+| chicken breast | oz | chicken breast, boneless skinless | 0.0625 | lb | 0.25 |  | 2 |
+| wild salmon | oz | wild salmon fillets | 0.0625 | lb | 0.25 | 6-oz fillets, frozen preferred | 1 |
+| top sirloin | oz | top sirloin steak | 0.0625 | lb | 0.25 |  | 4 |
+| shrimp | oz | raw shrimp, peeled and deveined | 0.0625 | lb | 0.25 | Frozen is fine. Thaw overnight in the fridge. | 0 |
+| 95% lean ground beef | oz | 95% lean ground beef | 0.0625 | lb | 1 | 1-lb packs | 2 |
+| brown rice, cooked | cup | brown rice microwave pouches | 0.5 | pouch | 1 | About 2 cups each. Or dry brown rice: 1 cup makes about 3 cups cooked. |  |
+| jasmine rice, cooked | cup | jasmine rice microwave pouches | 0.5 | pouch | 1 | About 2 cups each |  |
+| broccoli | cup | broccoli crowns | 0.2 | lb | 0.25 | 1 lb is about 5 cups of florets |  |
+| Yukon Gold potatoes | oz | Yukon Gold potatoes | 0.0625 | lb | 0.25 |  |  |
+| asparagus | oz | asparagus | 0.0625 | bunch | 1 | About 1 lb per bunch |  |
+| snap peas | cup | snap peas | 3.5 | oz | 8 | 8-oz bags |  |
+| mushrooms | cup | cremini mushrooms | 2.5 | oz | 8 | 8-oz packs |  |
+| cabbage | cup | green cabbage | 0.0833 | head | 0.5 | Or a 14-oz bag of coleslaw mix |  |
+| romaine | cup | romaine hearts | 0.25 | each | 1 | About 4 cups chopped per heart |  |
+| English cucumber | cup | English cucumber | 0.333 | each | 1 |  |  |
+| cherry tomatoes | cup | cherry tomatoes | 0.5 | pint | 1 |  |  |
+| red onion | tbsp | red onions | 0.0625 | each | 1 |  |  |
+| red onion | each | red onions | 1 | each | 1 |  |  |
+| lemon | each | lemons | 1 | each | 1 |  |  |
+| lemon juice | tbsp | lemons | 0.333 | each | 1 |  |  |
+| lemon zest | tsp | lemons | 0.333 | each | 1 |  |  |
+| lime | each | limes | 1 | each | 1 |  |  |
+| lime juice | tbsp | limes | 0.5 | each | 1 |  |  |
+| lime zest | tsp | limes | 0.5 | each | 1 |  |  |
+| cilantro | tbsp | cilantro | 0.0625 | bunch | 1 |  |  |
+| parsley | cup | flat-leaf parsley | 1 | bunch | 1 |  |  |
+| dill | tbsp | fresh dill | 0.25 | pack | 1 | Small clamshell |  |
+| basil | each | fresh basil | 0.05 | pack | 1 | Small clamshell |  |
+| scallions | each | scallions | 0.15 | bunch | 1 |  |  |
+| ginger | tsp | fresh ginger | 0.1 | piece | 1 | A 3-inch piece |  |
+| avocado | each | avocados | 1 | each | 1 |  |  |
+| black beans | cup | black beans (15-oz can) | 0.667 | can | 1 |  |  |
+| Greek yogurt | cup | 0% plain Greek yogurt | 8 | oz | 16 | 16-oz or 32-oz tubs |  |
+| cotija | tbsp | cotija | 0.25 | oz | 1 |  |  |
+| feta | tbsp | feta | 0.25 | oz | 1 |  |  |
+| parmesan | tbsp | parmesan | 0.2 | oz | 1 |  |  |
+| dry pasta | oz | short pasta | 1 | oz | 1 | A 1-lb box lasts 8 dinners |  |
 
 ## Pantry staples
 
