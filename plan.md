@@ -140,6 +140,7 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-11-26 | Push | 9:00 AM | thanksgiving |  | T |  |  |  |  | Thanksgiving. Push at 9:00 AM, or rest. Use dinner as your carb-refill rehearsal and note how you look Friday morning. |
 | 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
 | 2026-12-01 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning. Meal prep tonight at 7:00 PM. |
+| 2026-12-02 | Lower A | 7:30 PM | lifting |  |  | full rice tonight (leg day) |  | low | 2 | Tuesday's leg day, moved here. Compounds stop 2 reps short; go hard on the machines. |
 | 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
 | 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
