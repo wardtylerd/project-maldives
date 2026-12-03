@@ -282,7 +282,7 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
   else if (plan && UI.lastDay !== todayStr()){ UI.lastDay = todayStr(); UI.date = clampDate(todayStr()); render(); } });
 
 /* ---------------- state ---------------- */
-const UI = { tab:'today', date:null, open:new Set(), lastDay:todayStr(), weightMsg:null, food:{ view:'menu', week:null, prep:null } };
+const UI = { tab:'today', date:null, open:new Set(), unfold:new Set(), lastDay:todayStr(), weightMsg:null, food:{ view:'menu', week:null, prep:null } };
 const clampDate = s => s < plan.settings.start ? plan.settings.start : s > plan.settings.end ? plan.settings.end : s;
 const wMin = () => +plan.settings.weight_min || 150, wMax = () => +plan.settings.weight_max || 230, wJump = () => +plan.settings.weight_jump || 3;
 const validWeight = w => w >= wMin() && w <= wMax();
@@ -311,8 +311,10 @@ function render(){
 function renderTop(){
   const s = UI.date, n = diff(plan.settings.start, s)+1, total = diff(plan.settings.start, plan.settings.end)+1;
   if (UI.tab==='today'){
+    const wn = workoutNo(s), rs = typeof restartDate==='function' ? restartDate() : plan.settings.start;
+    const where = wn.n ? 'Workout '+wn.n+' of '+wn.total : s < rs ? 'Day '+n+' of '+total : s <= plan.settings.weigh_in ? 'No lifting' : '';
     $('#top').innerHTML = '<button class="nav" data-act="prev" aria-label="Previous day" '+(s<=plan.settings.start?'disabled':'')+'>‹</button>'+
-      '<div class="mid"><h1>'+pretty(s)+'</h1><div class="sub">'+(s===todayStr()?'Today':'<button class="linkbtn" data-act="today">Back to today</button>')+' · Day '+n+' of '+total+' · '+esc(dayPlan(s).ph.phase)+'</div></div>'+
+      '<div class="mid"><h1>'+pretty(s)+'</h1><div class="sub">'+(s===todayStr()?'Today':'<button class="linkbtn" data-act="today">Back to today</button>')+(where ? ' · '+where : '')+' · '+esc(dayPlan(s).ph.phase)+'</div></div>'+
       '<button class="nav" data-act="next" aria-label="Next day" '+(s>=plan.settings.end?'disabled':'')+'>›</button>';
   } else {
     const toY = diff(todayStr(), plan.settings.yacht||plan.settings.end);
@@ -332,14 +334,26 @@ function renderToday(){
   const req = items.filter(i=>!i.optional), done = req.filter(i=>isDone(s,i)).length;
   const toW = diff(s, plan.settings.weigh_in), toY = diff(s, plan.settings.yacht||plan.settings.end);
   const pills = [d.dt.label||d.type, d.ph.phase];
-  if (items.some(i=>i.id==='reset')) pills.push('Reset day '+(diff(plan.settings.start,s)+1));
+  if (items.some(i=>i.id==='reset')) pills.push('Reset week · day '+(diff(typeof restartDate==='function'?restartDate():plan.settings.start,s)+1));
   const lines = [];
-  if (d.kind==='home') lines.push(d.rope ? d.rope.name+', '+d.rope.minutes+' min'+(d.rope.opt?' (optional)':'')+', then breakfast shake.' : 'No rope today. Breakfast shake and AM supplements.');
-  if (d.dt.calories && d.dt.calories!=='-') lines.push(d.dt.calories+' kcal · '+d.dt.protein+' g protein.'+(d.lunch?' Lunch: '+d.lunch.name+'.':'')+(d.dinner?' Dinner: '+d.dinner.name+(d.dinnerNote?' ('+d.dinnerNote+')':'')+'.':''));
-  else lines.push('Protein '+(d.dt.protein||'at every meal')+'. '+(d.dt.note||''));
-  lines.push(d.note || d.ph.summary || '');
-  let h = '<section class="hero"><div class="pills">'+pills.map(p=>'<span class="pill">'+esc(p)+'</span>').join('')+'</div>'+
-    '<h2>'+esc(d.workout ? d.workout.name : (d.session || d.dt.label))+'</h2><ul>'+lines.filter(Boolean).slice(0,3).map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul>'+
+  if (d.kind==='home') lines.push(['Morning', d.rope ? d.rope.name+', '+d.rope.minutes+' min'+(d.rope.opt?' (optional)':'')+', then the shake' : 'No rope. Shake and AM supplements']);
+  if (d.dt.calories && d.dt.calories!=='-'){
+    lines.push(['Eat', d.dt.calories+' kcal · '+d.dt.protein+' g protein']);
+    if (d.lunch) lines.push(['Lunch', d.lunch.name]);
+    if (d.dinner) lines.push(['Dinner', d.dinner.name+(/half/i.test(d.dinnerNote||'')?' (half rice)':'')]);
+  } else lines.push(['Eat', 'Protein '+(d.dt.protein||'at every meal')+'. '+(d.dt.note||'')]);
+  const wn = workoutNo(s), sess = items.find(i=>i.id==='session'), warm = items.find(i=>i.id==='warmup'), isToday = s===todayStr();
+  let top;
+  if (d.workout){
+    const nSets = d.workout.ex.reduce((a,e)=>a+(parseInt(setsFor(e,d),10)||0),0), wDone = sess && isDone(s, sess);
+    top = '<div class="eyebrow">'+(isToday?'Today’s workout':'Workout')+(wn.n?' · '+wn.n+' of '+wn.total:'')+'</div><h2>'+esc(d.workout.name)+'</h2>'+
+      '<div class="hmeta num">'+esc((warm||sess||{}).time||'')+' · '+d.workout.ex.length+' exercises · '+nSets+' sets</div>'+
+      '<button class="hbtn'+(wDone?' done':'')+'" data-act="workout">'+(wDone?'✓ Done · view workout':'Open workout')+'</button>';
+  } else {
+    top = '<div class="eyebrow">'+(isToday?'Today':'Session')+'</div><h2>'+esc(sess ? sess.title : (d.session || d.dt.label))+'</h2>'+(d.note?'<div class="hmeta">'+esc(d.note)+'</div>':'');
+  }
+  let h = '<section class="hero"><div class="pills">'+pills.map(p=>'<span class="pill">'+esc(p)+'</span>').join('')+'</div>'+top+
+    '<ul>'+lines.map(l=>'<li><b>'+esc(l[0])+'</b><span>'+esc(l[1])+'</span></li>').join('')+'</ul>'+
     '<div class="prog"><i style="width:'+(req.length?Math.round(done/req.length*100):0)+'%"></i></div><div class="progl num"><span>'+done+' of '+req.length+' done</span><span>'+(toW>0?toW+' days to weigh-in':toW===0?'Weigh-in today':toY>0?toY+' days to the yacht':'Yacht')+'</span></div></section>';
   h += flagsFor(s).map(flagHTML).join('');
   const parts = [];
@@ -347,7 +361,10 @@ function renderToday(){
   items.forEach(i=>{ if(!parts.includes(i.part)) parts.push(i.part); });
   parts.forEach(p=>{
     const g = items.filter(i=>i.part===p), gr = g.filter(i=>!i.optional);
-    h += '<div class="gh"><h3>'+esc(p)+'</h3><span class="num">'+gr.filter(i=>isDone(s,i)).length+' / '+gr.length+'</span></div><div class="list">'+g.map(i=>itemHTML(s,i,d)).join('')+'</div>';
+    const nd = gr.filter(i=>isDone(s,i)).length, allDone = gr.length>0 && nd===gr.length, gk = s+'|'+p;
+    const fold = allDone && !UI.unfold.has(gk) && !g.some(i=>UI.open.has(i.id));
+    h += '<button class="gh'+(allDone?' fin':'')+'" data-act="grp" data-g="'+esc(gk)+'" '+(allDone?'aria-expanded="'+!fold+'"':'disabled')+'><h3>'+esc(p)+'</h3><span class="num">'+(allDone?'✓ all done'+(fold?' · show':''):nd+' / '+gr.length)+'</span></button>'+
+      (fold ? '' : '<div class="list">'+g.map(i=>itemHTML(s,i,d)).join('')+'</div>');
   });
   h += numbersHTML(s, L);
   return h;
@@ -360,7 +377,7 @@ function itemHTML(s, it, d){
   else if (it.link) body = 'data-link="'+esc(it.link)+'"';
   else body = has ? 'data-open="'+esc(it.id)+'" aria-expanded="'+open+'"' : 'data-check="'+esc(it.id)+'"';
   const chev = it.timer ? '<span class="go" aria-hidden="true">▶ Timer</span>' : it.link ? '<span class="chev" aria-hidden="true">›</span>' : has ? '<span class="chev" aria-hidden="true">▶</span>' : '';
-  return '<div class="it'+(done?' done':'')+(open?' open':'')+'"><div class="ih">'+
+  return '<div class="it'+(done?' done':'')+(open?' open':'')+(it.id==='session'&&d.workout?' key':'')+'"><div class="ih">'+
     '<button class="ck" data-check="'+esc(it.id)+'" aria-pressed="'+done+'" aria-label="'+(done?'Mark not done':'Mark done')+': '+esc(it.title)+'">'+CHECK+'</button>'+
     '<button class="ib" '+body+'><span class="t">'+esc(it.title)+(it.optional?'<span class="tag">optional</span>':'')+(autoDone(s,it)?'<span class="tag auto">from your numbers</span>':'')+'</span>'+(it.sub?'<span class="s">'+esc(it.sub)+'</span>':'')+'</button>'+
     '<span class="tm num">'+esc(String(it.time).replace(/\s?(AM|PM)$/i,''))+'</span>'+chev+
@@ -386,19 +403,34 @@ function setsFor(e, d){
   if (rule==='peak' && /^y/i.test(e.peak||'')) return base+1;
   return base;
 }
-function sessionDetail(s, d){
+/** Lifting sessions from the restart to the weigh-in. n is this date's number (0 when it isn't a lifting day). */
+function workoutNo(s){
+  const from = typeof restartDate==='function' ? restartDate() : plan.settings.start, to = plan.settings.weigh_in; let total = 0, n = 0;
+  for (let x = from; x <= to; x = add(x,1)){ if (dayPlan(x).workout){ total++; if (x===s) n = total; } }
+  return { n, total };
+}
+const effort = r => { r = String(r||'').trim(); return r==='0' ? 'To failure' : r ? 'Stop '+r+' rep'+(r==='1'?'':'s')+' short' : ''; };
+function lastLift(key, s){ const ks = Object.keys(LOG.days).filter(k=>k<s).sort().reverse(); for (const k of ks){ const o = (LOG.days[k].lifts||{})[key]; if (o && o.w!=null) return Object.assign({ d:k }, o); } return null; }
+function workoutSheetHTML(s){
+  const { d, items } = itemsFor(s), wn = workoutNo(s), warm = items.find(i=>i.id==='warmup'), fin = items.find(i=>i.id==='finisher'), sess = items.find(i=>i.id==='session');
+  const tbtn = it => it && it.timer ? '<button class="btn ghost wide" data-timer="'+esc(it.timer)+'" data-item="'+esc(it.id)+'">▶ '+esc(it.title)+'</button>' : '';
+  return '<p class="small muted">'+esc(pretty(s))+(wn.n?' · Workout '+wn.n+' of '+wn.total:'')+' · '+esc(d.ph.phase)+'</p><div class="rc wk"><div class="rch"><b>'+esc(d.workout.name)+'</b></div>'+
+    tbtn(warm)+sessionDetail(s, d, true)+tbtn(fin)+
+    '<button class="btn wide mt" data-act="wdone">'+(sess && isDone(s,sess) ? '✓ Done · close' : 'Finish workout')+'</button></div>';
+}
+function sessionDetail(s, d, inSheet){
   if (!d.workout){ return (d.sess&&d.sess.details?'<p>'+esc(d.sess.details)+'</p>':'')+(d.note?'<p><b>'+esc(d.note)+'</b></p>':''); }
   const L = dayRO(s);
   let h = '<p><b>'+esc(d.note || d.ph.summary || '')+'</b></p>';
-  if (d.gym.before) h += '<p class="muted">Starts after the '+esc(timerName(d.gym.before).toLowerCase())+' timer.</p>';
-  h += d.workout.ex.map(e=>{
+  if (d.gym.before && !inSheet) h += '<p class="muted">Starts after the '+esc(timerName(d.gym.before).toLowerCase())+' timer.</p>';
+  h += d.workout.ex.map((e,i)=>{
     const sets = setsFor(e,d), peak = String(d.sets).toLowerCase()==='peak' && /^y/i.test(e.peak||'');
-    const key = d.workout.name+'|'+e.exercise, top = L.lifts[key] || {};
-    return '<div class="ex"><div class="exh"><b>'+esc(e.exercise)+'</b><span class="num">'+esc(sets)+' × '+esc(e.reps)+'</span></div>'+
-      '<div class="exm"><span>RIR '+esc(d.rir||e.rir)+'</span><span>Rest '+esc(e.rest)+'</span>'+(peak?'<span class="plus">+1 peak set</span>':'')+'<a class="how" href="'+yt(e.demo||e.exercise)+'" target="_blank" rel="noopener">How to ↗</a></div>'+
-      '<div class="ts"><span>Top set</span><input type="number" inputmode="decimal" step="any" placeholder="lb" aria-label="Top set weight for '+esc(e.exercise)+'" data-lift="'+esc(key)+'" data-f="w" value="'+esc(top.w!=null?top.w:'')+'"><span>×</span><input type="number" inputmode="numeric" placeholder="reps" aria-label="Top set reps for '+esc(e.exercise)+'" data-lift="'+esc(key)+'" data-f="r" value="'+esc(top.r!=null?top.r:'')+'"></div></div>';
+    const key = d.workout.name+'|'+e.exercise, top = L.lifts[key] || {}, last = lastLift(key, s);
+    return '<div class="ex"><div class="exh"><b><i class="exn">'+(i+1)+'</i>'+esc(e.exercise)+'</b><span class="num">'+esc(sets)+' × '+esc(e.reps)+'</span></div>'+
+      '<div class="exm"><span class="eff">'+esc(effort(d.rir||e.rir))+'</span>'+(none(e.rest)?'<span>Rest '+esc(e.rest)+'</span>':'')+(peak?'<span class="plus">+1 peak set</span>':'')+'<a class="how" href="'+yt(e.demo||e.exercise)+'" target="_blank" rel="noopener">How to ↗</a></div>'+
+      '<div class="ts"><span>Top set</span><input type="number" inputmode="decimal" step="any" placeholder="lb" aria-label="Top set weight for '+esc(e.exercise)+'" data-lift="'+esc(key)+'" data-f="w" value="'+esc(top.w!=null?top.w:'')+'"><span>×</span><input type="number" inputmode="numeric" placeholder="reps" aria-label="Top set reps for '+esc(e.exercise)+'" data-lift="'+esc(key)+'" data-f="r" value="'+esc(top.r!=null?top.r:'')+'">'+(last?'<span class="last num">Last: '+esc(last.w)+(last.r!=null?' × '+esc(last.r):'')+'</span>':'')+'</div></div>';
   }).join('');
-  if (d.gym.after) h += '<p class="muted">Ends with the '+esc(timerName(d.gym.after).toLowerCase())+' timer.</p>';
+  if (d.gym.after && !inSheet) h += '<p class="muted">Ends with the '+esc(timerName(d.gym.after).toLowerCase())+' timer.</p>';
   if (plan.progression[0]) h += '<p class="muted">'+inline(plan.progression[0])+'</p>';
   return h;
 }
@@ -494,6 +526,9 @@ document.addEventListener('click', e=>{
   if (a==='prev'){ UI.date = clampDate(add(s,-1)); UI.open.clear(); UI.weightMsg=null; render(); return; }
   if (a==='next'){ UI.date = clampDate(add(s,1)); UI.open.clear(); UI.weightMsg=null; render(); return; }
   if (a==='today'){ UI.date = clampDate(todayStr()); render(); return; }
+  if (a==='workout'){ if (dayPlan(s).workout) openSheet(workoutSheetHTML(s)); return; }
+  if (a==='wdone'){ const L = day(s); if (!L.checks.session){ L.checks.session = true; saveDay(s, true); toast('Workout logged'); } closeSheet(); return; }
+  if (a==='grp'){ const g = t.dataset.g; UI.unfold.has(g) ? UI.unfold.delete(g) : UI.unfold.add(g); keepScroll(render); return; }
   if (a==='backup'){ backup(); return; }
   if (a==='restore'){ $('#restoreFile').click(); return; }
   if (a==='reload'){ loadPlan(true).then(()=>{ render(); toast('Plan reloaded'); }); return; }
