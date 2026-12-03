@@ -386,7 +386,7 @@ function recipeCardHTML(m, opt){
   return h+'</div>';
 }
 function openSheet(html){ const s = $('#sheet'); s.querySelector('.sheet-body').innerHTML = html; s.hidden = false; document.body.classList.add('noscroll'); s.querySelector('.sheet-card').scrollTop = 0; s.querySelector('.sheet-close').focus(); }
-function closeSheet(){ const s = $('#sheet'); s.hidden = true; document.body.classList.remove('noscroll'); }
+function closeSheet(){ const s = $('#sheet'); s.hidden = true; document.body.classList.remove('noscroll'); if (UI.tab==='today') keepScroll(render); }
 function sauceSheetHTML(name, x){
   const sc = plan.sauces.find(s=>s.sauce===name); if (!sc) return '';
   let h = '<div class="rc"><div class="scale sm mt" role="group" aria-label="Batch size">'+[0.5,1,2].map(v=>'<button data-act="sauce" data-sauce="'+esc(name)+'" data-x="'+v+'" class="'+(v===x?'on':'')+'">'+batchLabel(v)+'</button>').join('')+'</div>';

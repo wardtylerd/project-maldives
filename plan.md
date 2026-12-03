@@ -37,9 +37,9 @@ Rules for editing:
 |---|---|---|---|---|---|
 | Re-entry | 2026-11-19 | 2026-11-22 | 2 | 2–3 | 2 sets per exercise at 2–3 RIR. Find your working weights. |
 | Thanksgiving week | 2026-11-23 | 2026-11-29 | low | 2 | Away for Thanksgiving. |
-| Restart | 2026-11-30 | 2026-12-02 | 2 | 2–3 | First sessions back after the break: 2 sets per exercise at 2–3 RIR. Start at your Nov 19 weights or a little lighter. |
-| Ramp-up | 2026-12-03 | 2026-12-06 | low | 2 | Listed sets at the low end of the reps, 2 RIR. First time on Pull + arms and Lower B: find your working weights. |
-| Build | 2026-12-07 | 2026-12-16 | full |  | Full sets. 1–2 RIR on compounds, 0–1 on isolation. Add a rep or a little weight each week. |
+| Restart | 2026-11-30 | 2026-12-01 | 2 | 2–3 | First session back after the break: 2 sets per exercise, 2–3 reps short. |
+| Build | 2026-12-02 | 2026-12-09 | full |  | Full sets. Big lifts stop 1–2 reps short; machines and isolation go to 0–1. Beat last time by a rep or a little weight. |
+| Peak | 2026-12-10 | 2026-12-16 | peak |  | Hardest week: +1 set on the incline presses, lateral raises and rear delts. Sleeping under 7 h or weights dropping? Skip the extra sets. |
 | Taper | 2026-12-17 | 2026-12-20 | taper | 2 | Short taper: 2 sets at 2 RIR, same loads. No alcohol Dec 13–20. |
 | Refill | 2026-12-21 | 2026-12-22 | full | 2–3 | Carbs up to maintenance so you arrive full, not flat. Expect +1–3 lb of glycogen. |
 | Travel | 2026-12-23 | 2026-12-25 | full |  | Protein every 3–4 h, water, daylight, local bedtime. |
@@ -139,8 +139,11 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-26 | Push | 9:00 AM | thanksgiving |  | T |  |  |  |  | Thanksgiving. Push at 9:00 AM, or rest. Use dinner as your carb-refill rehearsal and note how you look Friday morning. |
 | 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
-| 2026-12-01 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning. Meal prep tonight at 7:00 PM. |
-| 2026-12-02 | Lower A | 7:30 PM | lifting |  |  | full rice tonight (leg day) |  | low | 2 | Tuesday's leg day, moved here. Compounds stop 2 reps short; go hard on the machines. |
+| 2026-12-01 | Rest + walk |  | zone2 | out |  |  |  |  |  | Gym missed. Lower A moved to Wednesday. |
+| 2026-12-02 | Lower A | 7:30 PM | lifting |  |  | full rice tonight (leg day) |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
+| 2026-12-03 |  |  |  |  |  |  |  |  |  | First Push session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-04 |  |  |  |  |  |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-05 |  |  |  |  |  |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
 | 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
 | 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
@@ -776,7 +779,7 @@ Each `###` heading is a session name used in the schedule. `peak` = yes gets +1 
 |---|---|---|---|---|---|---|---|
 | Pull-up (weighted or assisted) | 3 | 6–10 | 1–2 | 2–3 min |  | yes | pull up |
 | Single-arm cable or dumbbell row | 3 | 8–12 per side | 1 | 90 s |  |  | single arm dumbbell row |
-| Reverse pec deck | 3 | 12–20 | 0–1 | 60 s |  |  |  |
+| Reverse pec deck | 3 | 12–20 | 0–1 | 60 s | yes |  |  |
 | Incline dumbbell curl | 3 | 8–12 | 0–1 | 60–90 s |  |  |  |
 | Hammer curl + cross-body cable triceps extension (superset) | 2 | 10–15 each | 0–1 | 60 s |  |  | cross body cable triceps extension |
 | Face pull | 2 | 15–20 | 1 | 60 s |  |  |  |
@@ -805,7 +808,7 @@ Each `###` heading is a session name used in the schedule. `peak` = yes gets +1 
 
 ## Progression
 
-When every set reaches the top of the rep range at the target RIR, add 2.5–5 lb on upper lifts or 5–10 lb on lower lifts. In a deficit, holding your loads counts as a win.
+When every set reaches the top of the rep range with the listed reps to spare, add 2.5–5 lb on upper lifts or 5–10 lb on lower lifts. On a cut, holding your weights counts as a win.
 
 ## Milestones
 
