@@ -312,7 +312,7 @@ function renderTop(){
   const s = UI.date, n = diff(plan.settings.start, s)+1, total = diff(plan.settings.start, plan.settings.end)+1;
   if (UI.tab==='today'){
     const wn = workoutNo(s), rs = typeof restartDate==='function' ? restartDate() : plan.settings.start;
-    const where = wn.n ? 'Workout '+wn.n+' of '+wn.total : s < rs ? 'Day '+n+' of '+total : s <= plan.settings.weigh_in ? 'No lifting' : '';
+    const where = wn.n ? 'Workout '+wn.n+' of '+wn.total : s < rs ? 'Day '+n+' of '+total : dayPlan(s).kind==='home' ? 'No lifting' : '';
     $('#top').innerHTML = '<button class="nav" data-act="prev" aria-label="Previous day" '+(s<=plan.settings.start?'disabled':'')+'>‹</button>'+
       '<div class="mid"><h1>'+pretty(s)+'</h1><div class="sub">'+(s===todayStr()?'Today':'<button class="linkbtn" data-act="today">Back to today</button>')+(where ? ' · '+where : '')+' · '+esc(dayPlan(s).ph.phase)+'</div></div>'+
       '<button class="nav" data-act="next" aria-label="Next day" '+(s>=plan.settings.end?'disabled':'')+'>›</button>';
@@ -405,7 +405,7 @@ function setsFor(e, d){
 }
 /** Lifting sessions from the restart to the weigh-in. n is this date's number (0 when it isn't a lifting day). */
 function workoutNo(s){
-  const from = typeof restartDate==='function' ? restartDate() : plan.settings.start, to = plan.settings.weigh_in; let total = 0, n = 0;
+  const from = typeof restartDate==='function' ? restartDate() : plan.settings.start, to = plan.settings.end; let total = 0, n = 0;
   for (let x = from; x <= to; x = add(x,1)){ if (dayPlan(x).workout){ total++; if (x===s) n = total; } }
   return { n, total };
 }

@@ -40,8 +40,7 @@ Rules for editing:
 | Restart | 2026-11-30 | 2026-12-01 | 2 | 2–3 | First session back after the break: 2 sets per exercise, 2–3 reps short. |
 | Build | 2026-12-02 | 2026-12-09 | full |  | Full sets. Big lifts stop 1–2 reps short; machines and isolation go to 0–1. Beat last time by a rep or a little weight. |
 | Peak | 2026-12-10 | 2026-12-16 | peak |  | Hardest week: +1 set on the incline presses, lateral raises and rear delts. Sleeping under 7 h or weights dropping? Skip the extra sets. |
-| Taper | 2026-12-17 | 2026-12-20 | taper | 2 | Short taper: 2 sets at 2 RIR, same loads. No alcohol Dec 13–20. |
-| Refill | 2026-12-21 | 2026-12-22 | full | 2–3 | Carbs up to maintenance so you arrive full, not flat. Expect +1–3 lb of glycogen. |
+| Final week | 2026-12-17 | 2026-12-22 | full |  | Full sets, same weights, right up to the flight. Sunday's weigh-in is a checkpoint; the deadline is the yacht. No alcohol Dec 13–22. |
 | Travel | 2026-12-23 | 2026-12-25 | full |  | Protein every 3–4 h, water, daylight, local bedtime. |
 | Yacht | 2026-12-26 | 2026-12-26 | full |  | Enjoy it. Protein at every meal. No beer. |
 
@@ -69,8 +68,7 @@ Values are sessions from Timer sessions. Add `(optional)` to make one optional. 
 | 2026-11-23 | 2026-11-29 | intro | easy10 | - | easy10 | easy10 |
 | 2026-11-30 | 2026-12-06 | intro | easy10 | - | easy10 | easy10 |
 | 2026-12-07 | 2026-12-16 | intervals | easy15 | easy15 (optional) | intervals | easy15 |
-| 2026-12-17 | 2026-12-20 | - | - | - | easy10 | - |
-| 2026-12-21 | 2026-12-22 | easy10 (optional) | easy10 (optional) | - | - | - |
+| 2026-12-17 | 2026-12-22 | easy15 | easy10 | - | easy15 | easy15 |
 
 ## Gym timers
 
@@ -144,14 +142,12 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-12-03 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning; small meal prep at 8:00 PM. First Push session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-04 |  |  |  |  |  |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-05 |  |  |  | A |  |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
-| 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
-| 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
-| 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
-| 2026-12-18 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. |
+| 2026-12-09 |  |  |  |  |  |  |  |  |  | Checkpoint: if your 7-day average isn't down at least 1.5 lb since Dec 3 and you hit your calories 6 days of 7, take ¼ cup of rice off lunch and dinner from tomorrow. |
+| 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk. Checkpoint: if your 7-day average dropped less than 1.5 lb this week and you hit your calories 6 days of 7, take another ¼ cup of rice off lunch and dinner. |
 | 2026-12-19 | Walk + easy bag |  | zone2 |  |  |  | - |  |  | No legs, no bag finisher. Only familiar foods from here on. |
 | 2026-12-20 | Weigh-in + easy hike |  | weighin |  |  |  |  |  |  | Weigh in after the bathroom, before food. Log weight and waist, take photos. |
-| 2026-12-21 | Rest + walk |  | refill |  |  |  |  |  |  | Refill day 1: about +150 g carbs. Rice, potatoes, fruit. |
-| 2026-12-22 | Pump session |  | refill |  |  |  |  |  |  | Refill day 2: about +150 g carbs. Pack travel food and compression socks. |
+| 2026-12-21 |  |  |  |  |  |  |  |  |  | Last heavy session before the trip. Still on plan calories: no carb-up. |
+| 2026-12-22 | Pump session |  | lifting |  |  |  |  |  |  | Light and fast, nothing to failure. Still on plan calories. Pack travel food and compression socks. |
 | 2026-12-23 | Travel day |  | travel | - | - |  | - |  |  | Fly today. |
 | 2026-12-24 | - |  | arrival | - | - |  | - |  |  | Daylight, ~10,000 steps, familiar meals, local bedtime. |
 | 2026-12-25 | - |  | arrival | - | - |  | - |  |  | Daylight, ~10,000 steps, familiar meals, local bedtime. |
@@ -178,7 +174,7 @@ Non-lifting sessions. Lifting sessions live under Workouts.
 | lifting | Lifting day | 2,050–2,100 | 210–225 | ~190 | ~50 | Banana, 1 oz pumpkin seeds, 2 rice cakes + 1 tbsp honey |  |
 | zone2 | Zone 2 day | ~1,850 | 210–225 | ~130 | ~50 | Banana + 1 oz pumpkin seeds | Skip the rice cakes and honey, halve the starch at dinner. |
 | thanksgiving | Thanksgiving | ~2,800 | 200+ | flexible | flexible | Banana + 1 oz pumpkin seeds | Planned maintenance day. Back to normal Friday, no fasting or compensating. |
-| weighin | Weigh-in day | ~1,850 until dinner | 210–225 | ~130 + dinner carbs | ~50 | Banana + 1 oz pumpkin seeds | Normal Zone 2 day until dinner. From dinner, add carbs. |
+| weighin | Weigh-in day | ~1,850 | 210–225 | ~130 | ~50 | Banana + 1 oz pumpkin seeds | A normal Zone 2 day. The cut runs through Dec 22. |
 | refill | Refill day | ~2,700 | 210–225 | ~340 | ~50 | Banana, 1 oz pumpkin seeds, 2 rice cakes + 1 tbsp honey | A lifting day plus ~150 g carbs (see Refill extras). Familiar foods only. Sodium and water normal. |
 | travel | Travel day | - | every 3–4 h | - | - | - | Airline meals are salty: drink water with them. |
 | arrival | Arrival | - | every meal | - | - | - | Familiar meals, steady sodium. |
@@ -230,7 +226,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | All day | Day | steps | Steps 9,000–11,000 | home arrival |  | Fills in from Today's numbers. |  |
 | All day | Day | water | Water 3–4 L | all |  | Mostly before 7 pm, plus 500–750 ml per training hour. |  |
 | All day | Day | alcohol | No alcohol: reset week | home from:2026-11-30 until:2026-12-06 |  |  |  |
-| All day | Day | alcohol | No alcohol: final week before weigh-in | home from:2026-12-13 until:2026-12-20 |  |  |  |
+| All day | Day | alcohol | No alcohol: final stretch | home from:2026-12-13 until:2026-12-22 |  |  |  |
 | All day | Day | alcohol | No alcohol: training night | lifting |  | Drinking after training cut muscle protein synthesis 24–37%. |  |
 | All day | Day | alcohol | Alcohol: one weekend night max, 2 clear spirits, never beer | home |  |  |  |
 | All day | Day | alcohol | No beer | yacht |  |  |  |
@@ -682,6 +678,7 @@ Spices and basics every recipe uses. They show under "check stock" on the grocer
 | dried rosemary |
 | chili flakes |
 | olive-oil spray |
+| backup lunches: 2 packs pre-cooked grilled chicken strips + 2 microwave rice pouches |
 
 ## Daily groceries
 
@@ -812,13 +809,13 @@ When every set reaches the top of the rep range with the listed reps to spare, a
 
 ## Milestones
 
-7-day average weight, assuming `start_weight` (195 lb) on the `restart` date (Nov 30). The app shifts these by the difference between your first weigh-in since the restart and `start_weight`. The first week includes 1–2 lb of water after the holiday; after that, 0.7–1.2% a week.
+7-day average weight, assuming `start_weight` (195 lb) when the food plan actually started (Dec 3). The app shifts these by the difference between your first weigh-in since the restart and `start_weight`. The first week includes 1–2 lb of water after the holiday; after that, 0.7–1.2% a week.
 
 | date | low | high | waist |
 |---|---|---|---|
-| 2026-12-06 | 190.5 | 192.5 | −0.25 to −0.75 in |
-| 2026-12-13 | 188.5 | 191 | −0.5 to −1.25 in |
-| 2026-12-20 | 186.5 | 190 | −1 to −1.75 in |
+| 2026-12-06 | 193 | 194.5 | 0 to −0.25 in |
+| 2026-12-13 | 189.5 | 192 | −0.5 to −1 in |
+| 2026-12-20 | 187.5 | 190.5 | −0.75 to −1.5 in |
 
 ## Adjustment rules
 
@@ -844,6 +841,7 @@ Chest pressure, unusual breathlessness, fainting or palpitations. Any rectal ble
 
 | where | order | skip |
 |---|---|---|
+| At home, nothing prepped | 6 oz pre-cooked grilled chicken, ¾ cup microwave rice, romaine, lemon and a spoon of salsa | Ordering delivery |
 | Steakhouse | 6–8 oz filet or sirloin, plain baked potato or rice, double vegetables | Butter, creamed sides, bread |
 | Mexican | Chicken or shrimp bowl, corn tortillas, salsa | Chips, cheese, sour cream |
 | Sushi | Sashimi, 1 simple roll, edamame, miso | Tempura, mayo rolls |
