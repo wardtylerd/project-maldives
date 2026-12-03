@@ -139,9 +139,9 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
 | 2026-12-01 | Rest + walk |  | zone2 | out |  |  |  |  |  | Gym missed. Lower A moved to Wednesday. |
 | 2026-12-02 | Lower A | 7:30 PM | lifting |  | out |  |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
-| 2026-12-03 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning; small meal prep at 8:00 PM. First Push session. Use set 1 of each lift to find your weight, then push. |
-| 2026-12-04 |  |  |  |  |  |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
-| 2026-12-05 |  |  |  | A |  |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
+| 2026-12-03 |  |  |  | A | A |  |  |  |  | Groceries at 9:00 AM, one batch cook at 11:30 AM: the same chicken bowl for lunch and dinner through Saturday. First Push session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-04 |  |  |  | A | A |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-05 |  |  |  | A | A |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
 | 2026-12-09 |  |  |  |  |  |  |  |  |  | Checkpoint: if your 7-day average isn't down at least 1.5 lb since Dec 3 and you hit your calories 6 days of 7, take ¼ cup of rice off lunch and dinner from tomorrow. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk. Checkpoint: if your 7-day average dropped less than 1.5 lb this week and you hit your calories 6 days of 7, take another ¼ cup of rice off lunch and dinner. |
 | 2026-12-19 | Walk + easy bag |  | zone2 |  |  |  | - |  |  | No legs, no bag finisher. Only familiar foods from here on. |
@@ -299,7 +299,7 @@ One row per ingredient for one serving, in US kitchen units (`oz` is weight; `cu
 | A | Broccoli | 1 | tsp | olive oil | hot | olive oil | Pantry |
 | A | Broccoli | 0.125 | tsp | garlic powder | hot | - | Staple |
 | A | Broccoli |  |  | a pinch each of chili flakes and salt | hot | - | Staple |
-| A | At the table | 2.5 | tbsp | Lemon-garlic yogurt sauce | jar | - | Sauce |
+| A | At the table | 0.25 | cup | Lemon-garlic yogurt sauce | jar | - | Sauce |
 | A | At the table | 0.25 | each | lemon, cut into a wedge | - | lemon | Produce |
 | B | Night before | 0.33 | tsp | kosher salt (Morton; ¾ tsp per lb of chicken) | brine | - | Staple |
 | B | Chicken | 7 | oz | chicken breast, boneless skinless, raw | hot | chicken breast | Meat & fish |
@@ -470,7 +470,7 @@ One row per ingredient for one serving, in US kitchen units (`oz` is weight; `cu
 | sauce | makes | serving | servings | keeps | time | kcal | note |
 |---|---|---|---|---|---|---|---|
 | Tzatziki | about 1⅓ cups | ⅓ cup | 4 | 4 days | 15 min + 30 min chill | ~45 kcal and 5 g protein per serving | For the Greek chicken plate (G). |
-| Lemon-garlic yogurt sauce | about 1 cup | 2½ tbsp | 6 | 4 days | 5 min | ~25 kcal and 4 g protein per serving | For the lemon-herb chicken bowl (A). |
+| Lemon-garlic yogurt sauce | about 1 cup | ¼ cup | 4 | 4 days | 5 min | ~30 kcal and 4 g protein per serving | For the lemon-herb chicken bowl (A). |
 | Lime crema | about ½ cup | 2 tbsp | 4 | 4 days | 3 min | ~20 kcal and 3 g protein per serving | For the burrito bowl (B). |
 | Pico de gallo | about 1¼ cups | ¼ cup | 4 | 3 days | 10 min | ~15 kcal per serving | For the burrito bowl (B). |
 | Quick-pickled red onion | a pint jar, about 1½ cups | 3 tbsp | 8 | 2 weeks | 5 min + 30 min | ~5 kcal per serving | For the steak tacos (D). |
@@ -591,7 +591,7 @@ One-off weeks. Rows here replace that week's Prep sessions. `week` is any date i
 
 | week | day | covers | minutes | time | brine | delivery | delivery_time |
 |---|---|---|---|---|---|---|---|
-| 2026-11-29 | Thu | Fri Sat | 40 | 8:00 PM | Thu | 2026-12-03 | 9:00 AM |
+| 2026-11-29 | Thu | Thu Fri Sat | 60 | 11:30 AM | Thu | 2026-12-03 | 9:00 AM |
 
 ## Prep steps
 
@@ -607,7 +607,7 @@ In `step`: `**bold**` works; ` ¶ ` starts a new line. `{list:A+G/Chicken}` show
 | B/Chicken | **Cumin-lime chicken ({n:B}):** toast the cumin in a dry pan over medium heat for 30–60 s, until it smells nutty. Mix it with the other spices and coat the chicken. {list:B/Chicken} |
 | A+B+G/Chicken | **Air-fry the chicken** at 400°F in a single layer with space around each piece, in batches if needed (both flavors can share the basket): 10 min, flip, then 6–10 min more until the thickest part reads 165°F. Let it rest on a board while you do the rest. |
 | sauces | **Make the sauces** while the chicken cooks. Each one goes in its own jar and stays separate until you eat. |
-| A/Broccoli | **Broccoli:** toss everything together and air-fry at 400°F for 8–10 min, shaking halfway, until the edges char. {list:A/Broccoli} |
+| A/Broccoli | **Broccoli:** toss everything together and air-fry at 400°F for 8–10 min, shaking halfway, until the edges char. More than one basketful? Spread it on a sheet pan and roast at 425°F for 18–20 min, flipping once, while the chicken air-fries. {list:A/Broccoli} |
 | B/Beans | **Black beans:** rinse and drain, then warm them in a small pot over medium heat for 3–4 min with the spices and water. {list:B/Beans} |
 | A/Rice | **Bowl rice (for A):** when the rice is done, measure it into a bowl and stir in the rest. {list:A/Rice} |
 | B/Rice | **Cilantro-lime rice (for B):** measure it into a second bowl and stir in the rest. {list:B/Rice} |

@@ -43,7 +43,7 @@ function volStr(t){
   return w+' tbsp + '+volStr(t - w*3);
 }
 /** Weight in ounces → "5⅓ oz" or "28 oz (1¾ lb)". */
-function ozStr(o){ if (!(o > 0)) return ''; if (o < 15.9) return frac(o, SETS.third)+' oz'; return Math.round(o)+' oz ('+frac(o/16, SETS.quarter)+' lb)'; }
+function ozStr(o){ if (!(o > 0)) return ''; if (o < 15.9) return frac(o, SETS.third)+' oz'; return Math.round(o)+' oz ('+frac(o/16, SETS.third)+' lb)'; }
 /** "scallion{s}" / "basil lea{f|ves}" → singular or plural. */
 const plur = (item, q) => String(item||'').replace(/\{([^}|]*)\|([^}]*)\}/g, (m,a,b)=> q > 1 ? b : a).replace(/\{([^}|]*)\}/g, (m,a)=> q > 1 ? a : '');
 const hasQty = q => q !== '' && q != null && !isNaN(+q) && +q > 0;
@@ -477,7 +477,7 @@ function renderPrep(sun){
   }
   // Gear
   const cold = p.containers.filter(x=>scaledRows(x.meal,x.half).some(r=>prepKind(r)==='cold')).length, jars = p.sauces.filter(b=>b.batches).length;
-  h += '<h4>Gear</h4><p class="small">Air fryer · instant-read thermometer · rice cooker or a pot with a lid · '+p.containers.length+' meal containers'+(cold?' · '+cold+' small side containers':'')+(jars?' · '+jars+' jars for sauces':'')+'</p>';
+  h += '<h4>Gear</h4><p class="small">Air fryer · instant-read thermometer · rice cooker or a pot with a lid · '+p.containers.length+' meal containers'+(cold?' · '+cold+' small side containers':'')+(jars?' · '+jars+' jar'+(jars>1?'s':'')+' for sauces':'')+'</p>';
   // Everything you need
   const sauceIng = p.sauces.filter(b=>b.batches).flatMap(b=>sauceRows(b.sauce, b.batches).filter(r=>!/^(warm )?water/i.test(r.item)).map(r=>Object.assign(r, { part:r.section })));
   const all = aggregate(p.rows.filter(r=>prepKind(r)!=='brine' && !/^(warm )?water/i.test(r.item)).map(r=>Object.assign({}, r, { part:r.section })).concat(sauceIng));
