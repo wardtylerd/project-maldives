@@ -140,10 +140,10 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-11-26 | Push | 9:00 AM | thanksgiving |  | T |  |  |  |  | Thanksgiving. Push at 9:00 AM, or rest. Use dinner as your carb-refill rehearsal and note how you look Friday morning. |
 | 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
 | 2026-12-01 | Rest + walk |  | zone2 | out |  |  |  |  |  | Gym missed. Lower A moved to Wednesday. |
-| 2026-12-02 | Lower A | 7:30 PM | lifting |  |  | full rice tonight (leg day) |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
-| 2026-12-03 |  |  |  |  |  |  |  |  |  | First Push session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-02 | Lower A | 7:30 PM | lifting |  | out |  |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
+| 2026-12-03 |  |  |  | out |  |  |  |  |  | Groceries arrive this morning; small meal prep at 8:00 PM. First Push session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-04 |  |  |  |  |  |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
-| 2026-12-05 |  |  |  |  |  |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
+| 2026-12-05 |  |  |  | A |  |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
 | 2026-12-15 |  |  |  |  |  |  |  |  | 2 | Last leg session before the weigh-in. Full sets, but stop at 2 RIR so your legs aren't sore on the 20th. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk today. |
 | 2026-12-17 |  |  |  |  |  |  |  | 2 | 2 | 2 sets per exercise at 2 RIR. Keep the loads. |
@@ -281,7 +281,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 
 ## Ingredients
 
-One row per ingredient for one serving, in US kitchen units (`oz` is weight; `cup`, `tbsp`, `tsp` are volume; `each` counts). Leave `qty` empty for "a pinch" or "a light coat". In `item`, `{s}` or `{f|ves}` handle plurals.
+One row per ingredient for one serving, in US kitchen units (`oz` is weight; `cup`, `tbsp`, `tsp` are volume; `each` counts). Leave `qty` empty for "a pinch" or "a light coat". In `item`, `{s}` or `{es}` adds the plural ending when the amount is more than 1.
 - `part` groups the recipe card. On half-rice nights the rice itself (the Grains row in a part named `Rice`) is halved.
 - `prep` says where the row goes at meal prep: `brine` (the night before), `hot` (main container, reheated), `cold` (side container), `jar` (sauce jar), `bag` (prepped for a cooked dinner), `-` (made or added when you eat or cook).
 - `buy` is the grocery-list name (see Store units); `-` means it's a pantry staple. `section` groups the grocery list.
@@ -383,7 +383,7 @@ One row per ingredient for one serving, in US kitchen units (`oz` is weight; `cu
 | F | Pasta | 2 | oz | dry short pasta, like penne or rigatoni (about ½ cup) | - | dry pasta | Grains |
 | F | Pasta | 2 | tsp | kosher salt, for 2 quarts of pasta water | - | - | Staple |
 | F | To finish | 2 | tbsp | parmesan, finely grated | - | parmesan | Dairy |
-| F | To finish | 3 | each | basil lea{f|ves}, torn | - | basil | Produce |
+| F | To finish | 3 | each | basil leaves, torn | - | basil | Produce |
 | G | Night before | 0.33 | tsp | kosher salt (Morton; ¾ tsp per lb of chicken) | brine | - | Staple |
 | G | Chicken | 7 | oz | chicken breast, boneless skinless, raw | hot | chicken breast | Meat & fish |
 | G | Chicken | 0.5 | tsp | dried oregano | hot | - | Staple |
@@ -595,7 +595,7 @@ One-off weeks. Rows here replace that week's Prep sessions. `week` is any date i
 
 | week | day | covers | minutes | time | brine | delivery | delivery_time |
 |---|---|---|---|---|---|---|---|
-| 2026-11-29 | Tue | Wed Thu Fri Sat | 75 | 7:00 PM | Tue | 2026-12-01 | 9:00 AM |
+| 2026-11-29 | Thu | Fri Sat | 40 | 8:00 PM | Thu | 2026-12-03 | 9:00 AM |
 
 ## Prep steps
 
