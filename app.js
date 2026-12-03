@@ -409,7 +409,7 @@ function workoutNo(s){
   for (let x = from; x <= to; x = add(x,1)){ if (dayPlan(x).workout){ total++; if (x===s) n = total; } }
   return { n, total };
 }
-const effort = r => { r = String(r||'').trim(); return r==='0' ? 'To failure' : r ? 'Stop '+r+' rep'+(r==='1'?'':'s')+' short' : ''; };
+const effort = r => { r = String(r||'').trim(); if (r && !/^\d+(\s*[–-]\s*\d+)?$/.test(r)) return r; return r==='0' ? 'To failure' : r ? 'Stop '+r+' rep'+(r==='1'?'':'s')+' short' : ''; };
 function lastLift(key, s){ const ks = Object.keys(LOG.days).filter(k=>k<s).sort().reverse(); for (const k of ks){ const o = (LOG.days[k].lifts||{})[key]; if (o && o.w!=null) return Object.assign({ d:k }, o); } return null; }
 function workoutSheetHTML(s){
   const { d, items } = itemsFor(s), wn = workoutNo(s), warm = items.find(i=>i.id==='warmup'), fin = items.find(i=>i.id==='finisher'), sess = items.find(i=>i.id==='session');

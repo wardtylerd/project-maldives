@@ -55,7 +55,7 @@ Rules for editing:
 | Wed | Zone 2 walk | zone2 | A | E | half rice |
 | Thu | Push | lifting | G | F |  |
 | Fri | Pull + arms | lifting | A | D |  |
-| Sat | Lower B | lifting | B | C |  |
+| Sat | Conditioning | lifting | B | C |  |
 | Sun | Zone 2 hike | zone2 | G | A | half rice |
 
 ## Rope schedule
@@ -81,6 +81,7 @@ Timed sessions that run before and after each workout.
 | Push | bag_warmup | - |
 | Pull + arms | bag_warmup | - |
 | Lower B | bag_warmup | bag_finisher |
+| Conditioning | bag_warmup | bag_finisher |
 | Pump session | bag_warmup | - |
 
 ## Timer info
@@ -141,10 +142,10 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-12-02 | Lower A | 7:30 PM | lifting |  | out |  |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
 | 2026-12-03 |  |  |  | A | A |  |  |  |  | Groceries at 9:00 AM, one batch cook at 11:30 AM: the same chicken bowl for lunch and dinner through Saturday. First Push session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-04 |  |  |  | A | A |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
-| 2026-12-05 |  |  |  | A | A |  |  |  |  | First Lower B. Deadlifts stay 2 reps short; go hard on the machines. |
+| 2026-12-05 |  |  |  | A | A |  |  |  |  | First conditioning day. Hard means 8 out of 10, not all-out. No sled: 20 s bike sprint. No ropes: 30 s rower. |
 | 2026-12-09 |  |  |  |  |  |  |  |  |  | Checkpoint: if your 7-day average isn't down at least 1.5 lb since Dec 3 and you hit your calories 6 days of 7, take ¼ cup of rice off lunch and dinner from tomorrow. |
 | 2026-12-16 |  |  |  |  |  |  |  |  |  | 40-min incline walk. Checkpoint: if your 7-day average dropped less than 1.5 lb this week and you hit your calories 6 days of 7, take another ¼ cup of rice off lunch and dinner. |
-| 2026-12-19 | Walk + easy bag |  | zone2 |  |  |  | - |  |  | No legs, no bag finisher. Only familiar foods from here on. |
+| 2026-12-19 |  |  |  |  |  |  |  |  |  | Only familiar foods from here on. |
 | 2026-12-20 | Weigh-in + easy hike |  | weighin |  |  |  |  |  |  | Weigh in after the bathroom, before food. Log weight and waist, take photos. |
 | 2026-12-21 |  |  |  |  |  |  |  |  |  | Last heavy session before the trip. Still on plan calories: no carb-up. |
 | 2026-12-22 | Pump session |  | lifting |  |  |  |  |  |  | Light and fast, nothing to failure. Still on plan calories. Pack travel food and compression socks. |
@@ -792,6 +793,18 @@ Each `###` heading is a session name used in the schedule. `peak` = yes gets +1 
 | Seated calf raise | 2 | 12–20 | 0–1 | 60 s |  |  |  |
 | Cable lateral raise | 2 | 15–20 | 0–1 | 60 s | yes |  |  |
 | Hanging knee raise | 3 | 10–15 | 1 | 60 s |  |  |  |
+
+### Conditioning
+
+Saturday's interval day. Anything other than a number in `rir` is shown as written.
+
+| exercise | sets | reps | rir | rest | peak | key | demo |
+|---|---|---|---|---|---|---|---|
+| Box jump, 20–24 in box, step down | 4 | 5 | Fast and fresh: stop when the jumps slow | 60 s |  |  | box jump step down |
+| Circuit: 20 yd sled push, 15 kettlebell swings, 30 s battle ropes | 4 | 1 round | Hard, 8 out of 10 | 90 s after each round |  |  | sled push |
+| Hanging knee raise | 3 | 10–15 | 1 | 60 s |  |  |  |
+| Cable crunch | 3 | 10–15 | 1 | 60 s |  |  |  |
+| Cable lateral raise | 3 | 15–20 | 0–1 | 60 s | yes |  |  |
 
 ### Pump session
 
