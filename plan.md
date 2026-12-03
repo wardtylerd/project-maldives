@@ -94,7 +94,7 @@ Timed sessions that run before and after each workout.
 | intro | Rope intervals, intro | First interval day: 6 short hard rounds. Stay controlled. |
 | bag_warmup | Heavy-bag warm-up | Wraps and 14–16 oz gloves. On upper-body days (Mon, Thu, Fri), keep punches at about 60% power to save the shoulders for pressing. |
 | bag_finisher | Heavy-bag finisher | Stop if you feel chest pressure or unusual breathlessness. |
-| incline15 | Incline walk | Treadmill at 3.0–3.5 mph and 8–10% incline, hands off the rails. You should still be able to talk. This stands in for the steps a desk day can't reach. |
+| incline15 | Incline walk | Treadmill at 3.0 mph and 5–6% incline, hands off the rails, wearing the 25 lb vest once you have it. If you catch yourself grabbing the rails, drop the incline 1% instead. You should still be able to talk. This stands in for the steps a desk day can't reach. |
 
 ## Timer sessions
 
@@ -130,7 +130,7 @@ Each row is one segment. `rounds` repeats the work/rest pair. Rest 0 means go st
 | bag_finisher | 4 | Movement | 120 | 60 | 1 | 2 punches, pivot off, circle the bag. 7/10. |
 | bag_finisher | 5 | Bursts: fast straights | 20 | 10 | 4 | All-out straight punches, 8/10 |
 | bag_finisher | 6 | Easy finish | 40 | 0 | 1 | Light punches, breathe |
-| incline15 | 1 | Incline walk | 900 | 0 | 1 | 3.0–3.5 mph at 8–10% incline. Hands off the rails. |
+| incline15 | 1 | Incline walk | 900 | 0 | 1 | 3.0 mph at 5–6% incline, vest on. Hands off the rails: lower the incline before you grab them. |
 
 ## Day overrides
 
