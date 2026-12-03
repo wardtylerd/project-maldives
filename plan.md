@@ -23,9 +23,9 @@ Rules for editing:
 | weight_min | 150 |
 | weight_max | 230 |
 | weight_jump | 3 |
-| lift_time | 5:00 PM |
+| lift_time | 6:30 PM |
 | lights_out | 10:15 PM |
-| steps_target | 9000 |
+| steps_target | 7000 |
 | sleep_target | 7.5 |
 | protein_target | 210 |
 
@@ -76,10 +76,10 @@ Timed sessions that run before and after each workout.
 
 | session | before | after |
 |---|---|---|
-| Upper A | bag_warmup | - |
-| Lower A | bag_warmup | - |
-| Push | bag_warmup | - |
-| Pull + arms | bag_warmup | - |
+| Upper A | bag_warmup | incline15 |
+| Lower A | bag_warmup | incline15 |
+| Push | bag_warmup | incline15 |
+| Pull + arms | bag_warmup | incline15 |
 | Lower B | bag_warmup | bag_finisher |
 | Conditioning | bag_warmup | bag_finisher |
 | Pump session | bag_warmup | - |
@@ -94,6 +94,7 @@ Timed sessions that run before and after each workout.
 | intro | Rope intervals, intro | First interval day: 6 short hard rounds. Stay controlled. |
 | bag_warmup | Heavy-bag warm-up | Wraps and 14–16 oz gloves. On upper-body days (Mon, Thu, Fri), keep punches at about 60% power to save the shoulders for pressing. |
 | bag_finisher | Heavy-bag finisher | Stop if you feel chest pressure or unusual breathlessness. |
+| incline15 | Incline walk | Treadmill at 3.0–3.5 mph and 8–10% incline, hands off the rails. You should still be able to talk. This stands in for the steps a desk day can't reach. |
 
 ## Timer sessions
 
@@ -129,6 +130,7 @@ Each row is one segment. `rounds` repeats the work/rest pair. Rest 0 means go st
 | bag_finisher | 4 | Movement | 120 | 60 | 1 | 2 punches, pivot off, circle the bag. 7/10. |
 | bag_finisher | 5 | Bursts: fast straights | 20 | 10 | 4 | All-out straight punches, 8/10 |
 | bag_finisher | 6 | Easy finish | 40 | 0 | 1 | Light punches, breathe |
+| incline15 | 1 | Incline walk | 900 | 0 | 1 | 3.0–3.5 mph at 8–10% incline. Hands off the rails. |
 
 ## Day overrides
 
@@ -140,7 +142,7 @@ Any filled cell replaces the weekly default for that date. `time` sets when the 
 | 2026-11-30 |  |  |  |  | out |  |  |  |  | Back from Thanksgiving. Restart day. |
 | 2026-12-01 | Rest + walk |  | zone2 | out |  |  |  |  |  | Gym missed. Lower A moved to Wednesday. |
 | 2026-12-02 | Lower A | 7:30 PM | lifting |  | out |  |  |  |  | First leg day back. Squats and RDLs: stop 2 reps short. Machines: go hard. |
-| 2026-12-03 |  |  |  | A | A |  |  |  |  | Groceries at 9:00 AM, one batch cook at 11:30 AM: the same chicken bowl for lunch and dinner through Saturday. First Push session. Use set 1 of each lift to find your weight, then push. |
+| 2026-12-03 |  |  |  | out | A |  |  |  |  | Salt the chicken when you get home, batch cook after the gym: the same chicken bowl for lunch and dinner through Saturday. First Push session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-04 |  |  |  | A | A |  |  |  |  | First Pull + arms session. Use set 1 of each lift to find your weight, then push. |
 | 2026-12-05 |  |  |  | A | A |  |  |  |  | First conditioning day. Hard means 8 out of 10, not all-out. No sled: 20 s bike sprint. No ropes: 30 s rower. |
 | 2026-12-09 |  |  |  |  |  |  |  |  |  | Checkpoint: if your 7-day average isn't down at least 1.5 lb since Dec 3 and you hit your calories 6 days of 7, take ¼ cup of rice off lunch and dinner from tomorrow. |
@@ -160,7 +162,7 @@ Non-lifting sessions. Lifting sessions live under Workouts.
 
 | session | time | title | details |
 |---|---|---|---|
-| Zone 2 walk | 5:00 PM | Zone 2: 35–45 min incline walk + 10 min mobility | Conversational pace. Wednesday meal prep is tonight. |
+| Zone 2 walk | 6:30 PM | Zone 2: 35–45 min incline walk + 10 min mobility | Conversational pace. Wednesday meal prep is tonight. |
 | Zone 2 hike | 9:00 AM | Zone 2 hike, 60–90 min | Electrolytes in your water. Sunday meal prep after. |
 | Walk + easy bag | 5:00 PM | 45-min walk + 10 min easy bag work | No legs today. |
 | Weigh-in + easy hike | 9:00 AM | Easy hike, 60 min | After the weigh-in. |
@@ -196,6 +198,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Morning | AM | vape | Leave the vape at home: vapes are banned in the Maldives | travel from:2026-12-23 until:2026-12-23 |  | Customs can hold devices until you leave. |  |
 | Morning | 6:45 AM | rope | {rope_name}, {rope_minutes} min + 5 min outdoor light | home rope | timer:rope | Tap to open the timer. |  |
 | Morning | 7:15 AM | breakfast | Breakfast shake + AM supplements | home | meal:breakfast supps:breakfast |  |  |
+| Morning | 8:15 AM | amwalk | Morning walk, 15 min | home |  | Easy pace, about 1,500–2,000 steps before the drive. |  |
 | Morning | 7:20 AM | numbers | Morning numbers: weight, sleep, hunger, bloating | home |  | Weigh after the bathroom, before food. Fills in from Today's numbers. |  |
 | Morning | AM | review | Sunday review: waist, photos, top sets, backup | home sun |  | Waist at the navel, relaxed after a normal breath out. Photos front, side, back, same light. Then tap Back up. |  |
 | Morning | {delivery_time} | putaway | Groceries arrive: fridge and freezer | home delivery | link:groceries | Groceries shows what goes in the freezer. |  |
@@ -206,7 +209,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Day | Work | move | 5-min walk every 60–90 min | home |  |  |  |
 | auto | {prep_time} | prep | Meal prep, about {prep_minutes} min | home prep | link:prep | Covers {prep_covers}. |  |
 | Day | 12:30 PM | lunch | Lunch: {lunch}, then 10-min walk | home lunch | meal:lunch |  |  |
-| Day | 3:30 PM | snack | Pre-workout snack | home snack | supps:preworkout | {snack}. No caffeine. |  |
+| Day | 5:00 PM | snack | Pre-workout snack | home snack | supps:preworkout | {snack}. No caffeine. |  |
 | Day | Flight | aisle | Walk the aisle every 1–2 h, ankle pumps every 30 min | travel |  |  |  |
 | Day | Flight | flwater | ~250 ml water per waking hour, no alcohol | travel |  |  |  |
 | Day | Flight | flprotein | Protein every 3–4 h from packed food | travel |  | Whey or Isopure packets, jerky, tuna or chicken pouches, rice cakes. |  |
@@ -214,8 +217,10 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Training | {warmup_time} | warmup | {warmup_name}, {warmup_minutes} min | home gym | timer:before | Tap to open the timer. |  |
 | Training | {session_time} | session | {session_title} | home yacht | session |  |  |
 | Training | End | finisher | {finisher_name}, {finisher_minutes} min | home finisher | timer:after | Tap to open the timer. |  |
+| Evening | 8:15 PM | dinner | Dinner: {dinner} + romaine salad | lifting dinner | meal:dinner | Straight after the gym. |  |
+| Evening | 7:45 PM | dinner | Dinner: {dinner} + romaine salad | zone2 dinner wed | meal:dinner | After the incline walk. |  |
 | Evening | 7:00 PM | dinner | Dinner: {dinner} + romaine salad, then 10-min walk | home dinner | meal:dinner |  |  |
-| Evening | 7:00 PM | psyllium | Psyllium 5 g with dinner | home from:2026-11-22 | supps:dinner |  |  |
+| Evening | Dinner | psyllium | Psyllium 5 g with dinner | home from:2026-11-22 | supps:dinner |  |  |
 | Evening | 7:15 PM | nicotine | Nicotine rule | home | nicotine |  |  |
 | Evening | 7:30 PM | groceries | Check tomorrow's grocery order in Muse | home sat shop | link:groceries | Week of {next_week}. Groceries → Share / Copy gives the list ready to paste. |  |
 | Evening | 8:00 PM | thaw | Freezer to fridge: {thaw_list} | home thaw |  | On a plate on the bottom shelf. It thaws overnight. |  |
@@ -224,7 +229,7 @@ If two rows share an `id`, the first one that matches wins. `detail` can be `mea
 | Evening | 9:30 PM | isopure | Isopure + evening supplements | home | supps:bed |  |  |
 | Evening | 10:15 PM | lights | Lights out: 7.5–8.5 h in bed | home |  | Sleep matters more than any supplement. |  |
 | Evening | Bed | melatonin | Melatonin 0.5–5 mg at local bedtime | travel arrival |  | 2–5 nights. More than 5 mg works no better. |  |
-| All day | Day | steps | Steps 9,000–11,000 | home arrival |  | Fills in from Today's numbers. |  |
+| All day | Day | steps | Steps 7,000 or more | home arrival |  | Morning walk, lunch walk and the gym get you there. The incline walk after lifting covers the rest. Fills in from Today's numbers. |  |
 | All day | Day | water | Water 3–4 L | all |  | Mostly before 7 pm, plus 500–750 ml per training hour. |  |
 | All day | Day | alcohol | No alcohol: reset week | home from:2026-11-30 until:2026-12-06 |  |  |  |
 | All day | Day | alcohol | No alcohol: final stretch | home from:2026-12-13 until:2026-12-22 |  |  |  |
@@ -592,7 +597,7 @@ One-off weeks. Rows here replace that week's Prep sessions. `week` is any date i
 
 | week | day | covers | minutes | time | brine | delivery | delivery_time |
 |---|---|---|---|---|---|---|---|
-| 2026-11-29 | Thu | Thu Fri Sat | 60 | 11:30 AM | Thu | 2026-12-03 | 9:00 AM |
+| 2026-11-29 | Thu | Thu Fri Sat | 60 | 8:15 PM | Thu | 2026-12-03 | 9:00 AM |
 
 ## Prep steps
 
